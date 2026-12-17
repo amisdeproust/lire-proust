@@ -1,0 +1,25 @@
+{
+  "volumes": 7,
+  "sections": 541,
+  "paragraphs": 4685,
+  "headings": 27,
+  "characters": 7232150,
+  "words": 1205994,
+  "editorial_notes": 1,
+  "annotations": 968,
+  "annotations_with_image": 63,
+  "annotation_kinds": {
+    "personne": 611,
+    "oeuvre": 63,
+    "artiste": 108,
+    "livre": 93,
+    "scene": 71,
+    "autre": 2,
+    "lieu": 5,
+    "presse": 15
+  },
+  "annotation_unknown_paragraph_refs": 0,
+  "corpus_version": "site-2026-08-31-27c5d0f67214",
+  "database_bytes": 16011264,
+  "database_sha256": "fdfd4595d0cf76ae67d0260915760cd63e6671b74bebc664a89a0d320274f91a"
+}

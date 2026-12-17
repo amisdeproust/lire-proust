@@ -1,0 +1,28 @@
+{
+  "corpus_id": "proust-recherche-wikisource-1946",
+  "title": "À la recherche du temps perdu",
+  "author": "Marcel Proust",
+  "edition": {
+    "publisher": "Gallimard",
+    "year": 1946,
+    "description": "Transcription Wikisource consolidée en sept tomes"
+  },
+  "source": {
+    "site": "Wikisource en français",
+    "api": "https://fr.wikisource.org/w/api.php",
+    "work_page": "À la recherche du temps perdu",
+    "work_url": "https://fr.wikisource.org/wiki/À_la_recherche_du_temps_perdu",
+    "license": "CC BY-SA 4.0 (texte des pages Wikisource ; domaine public pour les éléments concernés)",
+    "terms_url": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
+  },
+  "volumes": [
+    {"order": 1, "slug": "swann", "title": "Du côté de chez Swann", "page": "Du côté de chez Swann/Texte entier"},
+    {"order": 2, "slug": "jeunes-filles", "title": "À l’ombre des jeunes filles en fleurs", "page": "À l’ombre des jeunes filles en fleurs/Texte entier"},
+    {"order": 3, "slug": "guermantes", "title": "Le Côté de Guermantes", "page": "Le Côté de Guermantes/Texte entier"},
+    {"order": 4, "slug": "sodome-gomorrhe", "title": "Sodome et Gomorrhe", "page": "Sodome et Gomorrhe/Texte entier"},
+    {"order": 5, "slug": "prisonniere", "title": "La Prisonnière", "page": "La Prisonnière/Texte entier"},
+    {"order": 6, "slug": "albertine-disparue", "title": "Albertine disparue", "page": "Albertine disparue/Texte entier"},
+    {"order": 7, "slug": "temps-retrouve", "title": "Le Temps retrouvé", "page": "Le Temps retrouvé/Texte entier"}
+  ]
+}
+

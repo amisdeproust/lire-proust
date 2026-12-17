@@ -1,0 +1,25 @@
+# Generated corpus and build products
+/build/
+/qa_render/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Android / Gradle (once the app module is scaffolded)
+.gradle/
+local.properties
+**/build/
+
+# IDE-local state
+.idea/
+*.iml
+
+# Clés de signature : jamais dans le dépôt
+*.jks
+*.keystore
+keystore.properties
+# Projet Xcode généré par XcodeGen depuis iosApp/project.yml
+iosApp/*.xcodeproj/
+iosApp/LireProust/Info.plist
+iosApp/build/

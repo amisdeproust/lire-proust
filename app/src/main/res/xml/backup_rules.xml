@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sauvegarde Android jusqu'à Android 11 : seuls les réglages et la position de lecture
+     (SharedPreferences) sont sauvegardés. Le corpus embarqué n'est jamais copié : il est
+     réinstallé depuis l'APK. Voir docs/decisions/0005-sauvegarde-android.md. -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <!-- Cache des actualités : relu depuis le site, inutile à sauvegarder (ADR 0008). -->
+    <exclude domain="sharedpref" path="reader_news.xml" />
+</full-backup-content>

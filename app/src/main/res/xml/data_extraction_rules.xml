@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 et suivants : mêmes règles pour la sauvegarde dans le cloud et le transfert
+     d'appareil. Voir docs/decisions/0005-sauvegarde-android.md. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="." />
+        <exclude domain="sharedpref" path="reader_news.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="." />
+        <exclude domain="sharedpref" path="reader_news.xml" />
+    </device-transfer>
+</data-extraction-rules>

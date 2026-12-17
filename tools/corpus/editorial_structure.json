@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "description": "Divisions éditoriales vérifiées (parties, chapitres) insérées comme titres dans le flux de lecture, avant le paragraphe indiqué. Établies pour le lecteur Android en août 2026 (voir docs/corpus/WIKISOURCE.md, Navigation éditoriale), ré-ancrées le 23/11/2026 sur les identifiants de paragraphe de lireproust.fr par correspondance du texte du premier paragraphe de chaque division.",
+  "volumes": {
+    "swann": [
+      {
+        "before_paragraph": "t1-p0002",
+        "level": 1,
+        "title": "Première partie — Combray"
+      },
+      {
+        "before_paragraph": "t1-p0002",
+        "level": 2,
+        "title": "I"
+      },
+      {
+        "before_paragraph": "t1-p0051",
+        "level": 2,
+        "title": "II"
+      },
+      {
+        "before_paragraph": "t1-p0361",
+        "level": 1,
+        "title": "Deuxième partie — Un amour de Swann"
+      },
+      {
+        "before_paragraph": "t1-p0944",
+        "level": 1,
+        "title": "Troisième partie — Noms de pays : le nom"
+      }
+    ],
+    "jeunes-filles": [
+      {
+        "before_paragraph": "t2-p0001",
+        "level": 1,
+        "title": "Première partie — Autour de Mme Swann"
+      },
+      {
+        "before_paragraph": "t2-p0321",
+        "level": 1,
+        "title": "Deuxième partie — Noms de pays : le pays"
+      }
+    ],
+    "guermantes": [
+      {
+        "before_paragraph": "t3-p0001",
+        "level": 1,
+        "title": "Première partie"
+      },
+      {
+        "before_paragraph": "t3-p0418",
+        "level": 1,
+        "title": "Deuxième partie"
+      },
+      {
+        "before_paragraph": "t3-p0898",
+        "level": 2,
+        "title": "Chapitre premier — Maladie de ma grand’mère — Maladie de Bergotte — Le duc et le médecin — Déclin de ma grand’mère — Sa mort"
+      },
+      {
+        "before_paragraph": "t3-p0991",
+        "level": 2,
+        "title": "Chapitre deuxième — Visite d’Albertine — Perspective d’un riche mariage pour quelques amis de Saint-Loup — L’esprit des Guermantes devant la princesse de Parme — Étrange visite à M. de Charlus — Je comprends de moins en moins son caractère — Les souliers rouges de la duchesse"
+      }
+    ],
+    "sodome-gomorrhe": [
+      {
+        "before_paragraph": "t4-p0001",
+        "level": 1,
+        "title": "Première partie — Première apparition des hommes-femmes, descendants de ceux des habitants de Sodome qui furent épargnés par le feu du ciel"
+      },
+      {
+        "before_paragraph": "t4-p0020",
+        "level": 1,
+        "title": "Deuxième partie"
+      },
+      {
+        "before_paragraph": "t4-p0020",
+        "level": 2,
+        "title": "Chapitre premier — M. de Charlus dans le monde — Un médecin — Face caractéristique de Mme de Vaugoubert — Mme d’Arpajon, le jet d’eau d’Hubert Robert et la gaieté du grand-duc Wladimir — Mme d’Amoncourt de Citri, Mme de Saint-Euverte, etc. — Curieuse conversation entre Swann et le prince de Guermantes — Albertine au téléphone — Visites en attendant mon dernier et deuxième séjour à Balbec — Arrivée à Balbec — Les intermittences du cœur"
+      },
+      {
+        "before_paragraph": "t4-p0217",
+        "level": 2,
+        "title": "Chapitre deuxième — Les mystères d’Albertine — Les jeunes filles qu’elle voit dans la glace — La dame inconnue — Le liftier — Mme de Cambremer — Les plaisirs de M. Nissim Bernard — Première esquisse du caractère étrange de Morel — M. de Charlus dîne chez les Verdurin"
+      },
+      {
+        "before_paragraph": "t4-p0339",
+        "level": 2,
+        "title": "Chapitre troisième — Tristesses de M. de Charlus — Son duel fictif — Les stations du « Transatlantique » — Fatigué d’Albertine, je veux rompre avec elle"
+      },
+      {
+        "before_paragraph": "t4-p0407",
+        "level": 2,
+        "title": "Chapitre quatrième — Brusque revirement vers Albertine — Désolation au lever du soleil — Je pars immédiatement avec Albertine pour Paris"
+      }
+    ],
+    "prisonniere": [
+      {
+        "before_paragraph": "t5-p0002",
+        "level": 1,
+        "title": "Chapitre premier — Vie en commun avec Albertine"
+      },
+      {
+        "before_paragraph": "t5-p0257",
+        "level": 1,
+        "title": "Chapitre deuxième — Les Verdurin se brouillent avec M. de Charlus"
+      },
+      {
+        "before_paragraph": "t5-p0318",
+        "level": 1,
+        "title": "Chapitre troisième — Disparition d’Albertine"
+      }
+    ],
+    "albertine-disparue": [
+      {
+        "before_paragraph": "t6-p0001",
+        "level": 1,
+        "title": "Chapitre premier — Le chagrin et l’oubli"
+      },
+      {
+        "before_paragraph": "t6-p0100",
+        "level": 1,
+        "title": "Chapitre II — Mademoiselle de Forcheville"
+      },
+      {
+        "before_paragraph": "t6-p0169",
+        "level": 1,
+        "title": "Chapitre III — Séjour à Venise"
+      },
+      {
+        "before_paragraph": "t6-p0237",
+        "level": 1,
+        "title": "Chapitre IV — Nouvel aspect de Robert de Saint-Loup"
+      }
+    ],
+    "temps-retrouve": [
+      {
+        "before_paragraph": "t7-p0001",
+        "level": 1,
+        "title": "Chapitre premier — Tansonville"
+      },
+      {
+        "before_paragraph": "t7-p0028",
+        "level": 1,
+        "title": "Chapitre II — M. de Charlus pendant la guerre ; ses opinions, ses plaisirs"
+      },
+      {
+        "before_paragraph": "t7-p0090",
+        "level": 1,
+        "title": "Chapitre III — Matinée chez la princesse de Guermantes"
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+# Compilation et tests du code partagé pour iOS sur les Mac hébergés par GitHub (ADR 0004,
+# ADR 0009). Une minute de macOS coûte environ 0,062 $ : ce flux ne s'exécute que pour les
+# branches iOS et à la demande.
+name: iOS
+
+on:
+  push:
+    branches: ["claude/ios**"]
+  workflow_dispatch:
+    inputs:
+      mac:
+        description: "Machine macOS (macos-26 = Apple Silicon, tests compris ; macos-26-intel = compilation seule, si la file Apple Silicon est saturée)"
+        default: macos-26
+
+concurrency:
+  group: ios-${{ github.ref }}-${{ inputs.mac || 'macos-26' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  partage-ios:
+    runs-on: ${{ inputs.mac || 'macos-26' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Outils Apple disponibles
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes | grep -i ios || true
+      - name: Tests du code partagé sur le simulateur iOS et cadre (framework) iOS
+        if: runner.arch == 'ARM64'
+        run: ./gradlew --console=plain :shared:iosSimulatorArm64Test :shared:linkDebugFrameworkIosSimulatorArm64
+      # Compose Multiplatform ne publie plus de bibliothèques pour le simulateur Intel (iosX64) :
+      # sur un Mac Intel, on compile pour le simulateur Apple Silicon sans exécuter les tests.
+      - name: Compilation seule (Mac Intel)
+        if: runner.arch != 'ARM64'
+        run: ./gradlew --console=plain :shared:compileTestKotlinIosSimulatorArm64 :shared:linkDebugFrameworkIosSimulatorArm64 :shared:linkReleaseFrameworkIosArm64
+      - name: XcodeGen
+        run: brew install xcodegen
+      - name: Projet Xcode
+        working-directory: iosApp
+        run: xcodegen generate
+      - name: Application pour le simulateur, installée et ouverte sur iPhone et iPad (captures)
+        if: runner.arch == 'ARM64'
+        run: |
+          set -o pipefail
+          xcodebuild -project iosApp/LireProust.xcodeproj -scheme LireProust -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' ARCHS=arm64 \
+            -derivedDataPath iosApp/build CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          ./tools/ci/captures-ios.sh iosApp/build/Build/Products/Debug-iphonesimulator/LireProust.app
+      - name: Application pour iPhone et iPad (sans signature)
+        run: |
+          set -o pipefail
+          xcodebuild -project iosApp/LireProust.xcodeproj -scheme LireProust -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath iosApp/build CODE_SIGNING_ALLOWED=NO build | tail -n 40
+          du -sh iosApp/build/Build/Products/Release-iphoneos/LireProust.app
+      - name: Confidentialité — réseau iOS limité aux actualités (ADR 0008)
+        run: |
+          connexions=$(git grep -lE 'NSURLSession|NSURLConnection|CFNetwork|nw_connection|URLSession' -- shared/src iosApp | sort)
+          if [ "$connexions" != "shared/src/iosMain/kotlin/fr/samp/proustreader/data/IosNewsFetcher.kt" ]; then
+            echo "Code réseau hors de IosNewsFetcher.kt : $connexions" >&2; exit 1
+          fi
+      # Les artefacts ne sont pas lisibles depuis l'environnement de l'agent : les captures sont
+      # aussi publiées, réduites, sur la branche captures-ios (commits successifs, jamais forcés).
+      - name: Captures publiées sur la branche captures-ios
+        if: always() && runner.arch == 'ARM64' && hashFiles('build/captures-ios/*.png') != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for f in build/captures-ios/*.png; do sips -Z 1400 "$f" >/dev/null; done
+          dir=$(mktemp -d)
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" captures-ios >/dev/null; then
+            git clone -q --depth 1 --branch captures-ios "$remote" "$dir"
+          else
+            git init -q -b captures-ios "$dir"
+          fi
+          rm -rf "$dir/ios"
+          mkdir -p "$dir/ios"
+          cp build/captures-ios/* "$dir/ios/"
+          cd "$dir"
+          git add -A
+          git commit -q -m "Captures iOS de ${GITHUB_SHA::7} (exécution ${GITHUB_RUN_ID})" || exit 0
+          git push -q "$remote" HEAD:captures-ios
+      - name: Résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: partage-ios
+          path: |
+            shared/build/test-results/
+            shared/build/reports/tests/
+            build/captures-ios/
+          if-no-files-found: warn

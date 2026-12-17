@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lire Proust</string>
+    <string name="developer_name">Eric Unger</string>
+    <string name="developer_credit">Application conçue et développée par %1$s.</string>
+    <string name="developer_copyright">© 2026 %1$s — code, interface et conception éditoriale de l’application.</string>
+</resources>

@@ -1,0 +1,69 @@
+# Projet Xcode de l'application iOS, généré par XcodeGen (`xcodegen generate` dans iosApp/) :
+# seul ce fichier est versionné, pas le .xcodeproj. Voir docs/decisions/0009-plan-ios-ipad.md.
+name: LireProust
+options:
+  bundleIdPrefix: fr.lireproust
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: fr
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  LireProust:
+    type: application
+    platform: iOS
+    scheme: {}
+    sources:
+      - path: LireProust
+      # Données communes avec Android, copiées dans le paquet : corpus, fonte et licences.
+      - path: ../app/src/main/assets/databases/proust-corpus.db
+        buildPhase: resources
+      - path: ../shared/src/androidMain/res/font/literata_variable.ttf
+        buildPhase: resources
+      - path: ../shared/src/androidMain/res/font/literata_italic_variable.ttf
+        buildPhase: resources
+      - path: ../app/src/main/res/raw/literata_ofl.txt
+        buildPhase: resources
+    info:
+      path: LireProust/Info.plist
+      properties:
+        CFBundleDisplayName: Lire Proust
+        CFBundleDevelopmentRegion: fr
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        # Compose Multiplatform : rafraîchissement à 120 Hz sur les écrans ProMotion.
+        CADisableMinimumFrameDurationOnPhone: true
+        UILaunchScreen:
+          UIColorName: ""
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: fr.lireproust.app
+        PRODUCT_NAME: LireProust
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        FRAMEWORK_SEARCH_PATHS: $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+        OTHER_LDFLAGS: ["$(inherited)", "-framework", "LireProustShared", "-lsqlite3"]
+    preBuildScripts:
+      - name: Cadre Kotlin partagé (Gradle)
+        script: |
+          if [ "${LIRE_PROUST_SKIP_GRADLE:-}" = "1" ]; then
+            echo "Cadre déjà construit par l'intégration continue."
+            exit 0
+          fi
+          cd "$SRCROOT/.."
+          ./gradlew --console=plain :shared:embedAndSignAppleFrameworkForXcode
+        basedOnDependencyAnalysis: false
