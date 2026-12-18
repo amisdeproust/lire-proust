@@ -1824,7 +1824,8 @@ private fun PassageText(
         }
         // iOS : le moteur coupe aux tirets conditionnels sans les dessiner ; ceux qui finissent une
         // ligne deviennent des traits d'union visibles (même longueur, décalages inchangés).
-        var shown by remember(body) { mutableStateOf(body) }
+        var visibleHyphens by remember(body) { mutableStateOf(emptySet<Int>()) }
+        val shown = remember(body, visibleHyphens) { body.withVisibleHyphens(visibleHyphens) }
         var fixedForWidth by remember(body) { mutableStateOf(-1) }
         var attempts by remember(body) { mutableStateOf(0 to -1) } // (essais, largeur)
         Text(
@@ -1835,17 +1836,14 @@ private fun PassageText(
                 val width = layout.layoutInput.constraints.maxWidth
                 if (softHyphenation && hyphenated.insertions.isNotEmpty() && fixedForWidth != width) {
                     val atLineEnds = softHyphensAtLineEnds(layout, hyphenated.display).toSet()
-                    val visible = shown.text.indices.filter {
-                        shown.text[it] == VISIBLE_HYPHEN && hyphenated.display[it] == SOFT_HYPHEN
-                    }.toSet()
-                    val toShow = atLineEnds - visible
-                    val toHide = visible - atLineEnds
+                    val toShow = atLineEnds - visibleHyphens
+                    val toHide = visibleHyphens - atLineEnds
                     val tries = if (attempts.second == width) attempts.first else 0
                     if ((toShow.isEmpty() && toHide.isEmpty()) || tries >= 3) {
                         fixedForWidth = width
                     } else {
                         attempts = (tries + 1) to width
-                        shown = shown.withCharacterAt(toShow, VISIBLE_HYPHEN).withCharacterAt(toHide, SOFT_HYPHEN)
+                        visibleHyphens = atLineEnds
                     }
                 }
             },

@@ -12,6 +12,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextIndent
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import fr.samp.proustreader.data.Passage
 
@@ -294,6 +295,7 @@ fun paginateDocument(
     val original = text
     @Suppress("NAME_SHADOWING")
     var text = text
+    val visible = HashSet<Int>()
     val pages = mutableListOf<MeasuredPage>()
     var offset = 0
     val constraints = Constraints(maxWidth = maxWidthPx, maxHeight = maxHeightPx)
@@ -357,14 +359,16 @@ fun paginateDocument(
         if (visibleHyphens) {
             val atLineEnds = softHyphensAtLineEnds(continuedLayout, original, offset)
             if (atLineEnds.isNotEmpty()) {
-                text = text.withCharacterAt(atLineEnds, VISIBLE_HYPHEN)
+                visible += atLineEnds
+                text = original.withVisibleHyphens(visible)
                 continuedLayout = measurePage()
                 // Un trait d'union que la nouvelle mise en page ne laisse pas en fin de ligne
                 // redevient un tiret conditionnel.
                 val kept = softHyphensAtLineEnds(continuedLayout, original, offset).toSet()
                 val misplaced = atLineEnds.filter { it !in kept }
                 if (misplaced.isNotEmpty()) {
-                    text = text.withCharacterAt(misplaced, fr.samp.proustreader.data.SOFT_HYPHEN)
+                    visible -= misplaced.toSet()
+                    text = original.withVisibleHyphens(visible)
                     continuedLayout = measurePage()
                 }
             }
@@ -399,15 +403,39 @@ const val VISIBLE_HYPHEN: Char = '-'
  */
 fun softHyphensAtLineEnds(layout: TextLayoutResult, reference: CharSequence, base: Int = 0): List<Int> =
     (0 until layout.lineCount).mapNotNull { line ->
-        val index = base + layout.getLineEnd(line, visibleEnd = false) - 1
-        index.takeIf { it >= base && it < reference.length && reference[it] == fr.samp.proustreader.data.SOFT_HYPHEN }
-    }
+        // Fin de la ligne, ou caractère qui précède la ligne suivante : selon le moteur, le
+        // tiret de coupure est compté dans l'une ou l'autre.
+        val candidates = buildList {
+            add(base + layout.getLineEnd(line, visibleEnd = false) - 1)
+            if (line + 1 < layout.lineCount) add(base + layout.getLineStart(line + 1) - 1)
+        }
+        candidates.firstOrNull {
+            it >= base && it < reference.length && reference[it] == fr.samp.proustreader.data.SOFT_HYPHEN
+        }
+    }.distinct()
 
-/** Copie où les caractères aux [positions] sont remplacés par [char], styles conservés. */
-fun AnnotatedString.withCharacterAt(positions: Collection<Int>, char: Char): AnnotatedString {
+/**
+ * Chasse du trait d'union annulée : le moteur iOS coupe à un tiret conditionnel comme s'il
+ * n'occupait aucune place ; le trait dessiné à sa place ne doit donc pas élargir la ligne,
+ * sans quoi le mot passerait à la ligne suivante. Le trait déborde légèrement dans la marge
+ * (trait d'union « suspendu », pratique typographique admise).
+ */
+private val HANGING_HYPHEN_SPACING = (-0.3).em
+
+/**
+ * Copie de [this] (texte avec tirets conditionnels) où les tirets aux [positions] deviennent
+ * des traits d'union visibles et suspendus ; même longueur, styles conservés.
+ */
+fun AnnotatedString.withVisibleHyphens(positions: Collection<Int>): AnnotatedString {
     if (positions.isEmpty()) return this
     val chars = text.toCharArray()
-    positions.forEach { if (it in chars.indices) chars[it] = char }
+    val valid = positions.filter { it in chars.indices && chars[it] == fr.samp.proustreader.data.SOFT_HYPHEN }
+    valid.forEach { chars[it] = VISIBLE_HYPHEN }
+    val builder = AnnotatedString.Builder(AnnotatedString(chars.concatToString(), spanStyles = spanStyles, paragraphStyles = paragraphStyles))
+    valid.forEach { builder.addStyle(SpanStyle(letterSpacing = HANGING_HYPHEN_SPACING), it, it + 1) }
+    return builder.toAnnotatedString()
+}
+
     return AnnotatedString(chars.concatToString(), spanStyles = spanStyles, paragraphStyles = paragraphStyles)
 }
 

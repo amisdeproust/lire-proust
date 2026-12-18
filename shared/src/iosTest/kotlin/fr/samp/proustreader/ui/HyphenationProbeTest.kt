@@ -59,7 +59,7 @@ class HyphenationProbeTest {
         val shy = soft.indices.filter { soft[it] == '\u00AD' }
         val atEnds = softHyphensAtLineEnds(first, soft)
         println("SONDE CÉSURE [fins] tirets=$shy fins(faux/vrai)=$ends trouvés=$atEnds")
-        val fixed = AnnotatedString(soft).withCharacterAt(atEnds, VISIBLE_HYPHEN)
+        val fixed = AnnotatedString(soft).withVisibleHyphens(atEnds)
         val second = measurer.measure(fixed, style, constraints = Constraints(maxWidth = 150))
         val lines = (0 until second.lineCount).joinToString(" | ") { line ->
             fixed.text.substring(second.getLineStart(line), second.getLineEnd(line, visibleEnd = true)).replace('\u00AD', '~')
