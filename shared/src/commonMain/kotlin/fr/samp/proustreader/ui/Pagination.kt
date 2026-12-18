@@ -436,9 +436,6 @@ fun AnnotatedString.withVisibleHyphens(positions: Collection<Int>): AnnotatedStr
     return builder.toAnnotatedString()
 }
 
-    return AnnotatedString(chars.concatToString(), spanStyles = spanStyles, paragraphStyles = paragraphStyles)
-}
-
 /**
  * Coupe la page à [forcedBreak] lorsqu'il tombe à l'intérieur : une page commence ainsi
  * exactement à la position de lecture restaurée (ancrage), quelle que soit la fenêtre de
