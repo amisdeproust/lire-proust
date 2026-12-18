@@ -1,41 +1,52 @@
 # Relance automatique du flux iOS quand GitHub n'a attribué aucun Mac Apple Silicon
-# (« job not acquired » : travail annulé sans qu'aucune étape ait tourné). Tourne sur Linux,
-# gratuit pour un dépôt public. Plafond de 60 relances par commit, pour ne pas boucler sans fin.
+# (« job not acquired » : travail annulé sans qu'aucune étape ait tourné).
+# Une relance faite avec GITHUB_TOKEN ne déclenche pas d'événement workflow_run à sa fin :
+# on vérifie donc aussi toutes les 30 minutes. Tourne sur Linux, gratuit pour un dépôt public.
+# Plafond : 60 essais par commit.
 name: Relance iOS
 
 on:
   workflow_run:
     workflows: ["iOS"]
     types: [completed]
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
 
 permissions:
   actions: write
 
+concurrency:
+  group: relance-ios
+  cancel-in-progress: false
+
 jobs:
   relance:
-    if: github.event.workflow_run.conclusion == 'cancelled' || github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
-      RUN_ID: ${{ github.event.workflow_run.id }}
-      BRANCHE: ${{ github.event.workflow_run.head_branch }}
-      SHA: ${{ github.event.workflow_run.head_sha }}
+      BRANCHE: claude/ios-ipad
     steps:
-      - name: Relancer si aucun Mac n'a pris le travail
+      - name: Relancer si le dernier essai n'a été pris par aucun Mac
         run: |
           set -euo pipefail
-          etapes=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '[.jobs[].steps | length] | add // 0')
-          mac=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs" --jq '.jobs[0].labels[0] // "macos-26"')
-          if [ "$etapes" != "0" ]; then
-            echo "Le travail a tourné ($etapes étapes) : pas de relance."; exit 0
+          R="repos/$GITHUB_REPOSITORY"
+          sha=$(gh api "$R/branches/$BRANCHE" --jq '.commit.sha')
+          runs=$(gh api "$R/actions/workflows/ios.yml/runs?head_sha=$sha&per_page=100")
+          if [ "$(jq '[.workflow_runs[] | select(.status != "completed")] | length' <<<"$runs")" != "0" ]; then
+            echo "Un essai est en cours ou en attente : rien à faire."; exit 0
           fi
-          case "$mac" in macos-26|macos-15) ;; *) echo "Machine $mac : pas de relance."; exit 0;; esac
-          essais=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ios.yml/runs?head_sha=$SHA&per_page=100" --jq '.total_count')
-          if [ "$essais" -ge 60 ]; then
-            echo "::warning::60 essais pour $SHA : relance arrêtée."; exit 0
-          fi
-          sleep 120
-          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/ios.yml/dispatches" \
-            -f ref="$BRANCHE" -f "inputs[mac]=$mac"
-          echo "Relance n° $essais sur $mac pour $BRANCHE."
+          essais=$(jq '.total_count' <<<"$runs")
+          if [ "$essais" -ge 60 ]; then echo "::warning::60 essais pour $sha : relance arrêtée."; exit 0; fi
+          # Un essai qui a vraiment tourné sur un Mac Apple Silicon (étapes > 0) arrête les relances.
+          for id in $(jq -r '.workflow_runs[].id' <<<"$runs"); do
+            info=$(gh api "$R/actions/runs/$id/jobs" --jq '.jobs[0] | "\(.labels[0]) \(.steps | length)"')
+            case "$info" in
+              "macos-26-intel "*) ;;
+              *" 0") ;;
+              *) echo "Essai $id a tourné ($info) : pas de relance."; exit 0 ;;
+            esac
+          done
+          gh api -X POST "$R/actions/workflows/ios.yml/dispatches" -f ref="$BRANCHE" -f "inputs[mac]=macos-26"
+          echo "Relance n° $essais pour $sha."
