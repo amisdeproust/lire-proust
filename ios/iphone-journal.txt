@@ -1,345 +1,348 @@
 getpwuid_r did not find a match for uid 501
 Timestamp               Ty Process[PID:TID]
-2026-12-19 16:11:50.771 Df LireProust[17961:d42b] (libMobileGestalt.dylib) No persisted cache on this platform.
-2026-12-19 16:11:50.772 Df LireProust[17961:d436] [com.apple.xpc:connection] [0x101272190] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
-2026-12-19 16:11:50.777 A  LireProust[17961:d438] (CoreFoundation) Loading Preferences From User Session CFPrefsD
-2026-12-19 16:11:50.779 Df LireProust[17961:d436] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
-2026-12-19 16:11:50.780 Df LireProust[17961:d436] [com.apple.UIKit:BackgroundTask] Creating new background assertion
-2026-12-19 16:11:50.780 Df LireProust[17961:d436] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x101276cc0>
-2026-12-19 16:11:50.781 Df LireProust[17961:d436] [com.apple.runningboard:connection] Initializing connection
-2026-12-19 16:11:50.781 Df LireProust[17961:d436] [com.apple.runningboard:process] Removing all cached process handles
-2026-12-19 16:11:50.782 Df LireProust[17961:d436] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
-2026-12-19 16:11:50.782 Df LireProust[17961:d436] [com.apple.xpc:connection] [0x101988000] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
-2026-12-19 16:11:50.782 Df LireProust[17961:d439] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
-2026-12-19 16:11:50.782 Df LireProust[17961:d437] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
-2026-12-19 16:11:50.783 Df LireProust[17961:d439] [com.apple.xpc:connection] [0x101988280] activating connection: mach=false listener=false peer=false name=(anonymous)
-2026-12-19 16:11:50.788 Df LireProust[17961:d437] [com.apple.runningboard:connection] Handshake succeeded
-2026-12-19 16:11:50.789 A  LireProust[17961:d43e] (RunningBoardServices) didChangeInheritances
-2026-12-19 16:11:50.790 Df LireProust[17961:d437] [com.apple.runningboard:connection] Identity resolved as app<fr.lireproust.app((null))>
-2026-12-19 16:11:50.791 Df LireProust[17961:d436] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x101276cc0>
-2026-12-19 16:11:50.791 Df LireProust[17961:d42b] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
-2026-12-19 16:11:50.791 Df LireProust[17961:d436] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1018a46c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 855 (elapsed = 0).
-2026-12-19 16:11:50.791 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
-2026-12-19 16:11:50.791 Df LireProust[17961:d42b] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
-2026-12-19 16:11:50.792 Df LireProust[17961:d42b] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
-2026-12-19 16:11:50.792 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
-2026-12-19 16:11:50.792 Df LireProust[17961:d42b] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
-2026-12-19 16:11:50.793 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
-2026-12-19 16:11:50.793 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
-2026-12-19 16:11:50.793 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
-2026-12-19 16:11:50.793 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
-2026-12-19 16:11:50.793 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
-2026-12-19 16:11:50.794 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
-2026-12-19 16:11:50.794 Df LireProust[17961:d42b] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x1019549c0; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
-2026-12-19 16:11:50.794 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
-2026-12-19 16:11:50.794 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
-2026-12-19 16:11:50.794 Df LireProust[17961:d42b] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x101918b40 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
-2026-12-19 16:11:50.794 Df LireProust[17961:d42b] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x101918b40 com.apple.frontboard.systemappservices> sent handshake
-2026-12-19 16:11:50.794 Df LireProust[17961:d42b] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x101955240>
-2026-12-19 16:11:50.795 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
-2026-12-19 16:11:50.795 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
-2026-12-19 16:11:50.795 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
-2026-12-19 16:11:50.795 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
-2026-12-19 16:11:50.795 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
-2026-12-19 16:11:50.796 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
-2026-12-19 16:11:50.796 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
-2026-12-19 16:11:50.796 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
-2026-12-19 16:11:50.796 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
-2026-12-19 16:11:50.797 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
-2026-12-19 16:11:50.797 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
-2026-12-19 16:11:50.797 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
-2026-12-19 16:11:50.797 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
-2026-12-19 16:11:50.797 Df LireProust[17961:d436] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
-2026-12-19 16:11:50.798 Df LireProust[17961:d43d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
-2026-12-19 16:11:50.799 Df LireProust[17961:d43d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
-2026-12-19 16:11:50.800 Df LireProust[17961:d42b] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x1019883c0> for initial
-2026-12-19 16:11:50.800 Df LireProust[17961:d42b] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x1019883c0> for CADisplay KVO
-2026-12-19 16:11:50.801 Df LireProust[17961:d43d] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
-2026-12-19 16:11:50.801 Df LireProust[17961:d42b] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
-2026-12-19 16:11:50.802 Df LireProust[17961:d43d] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
-2026-12-19 16:11:50.802 Df LireProust[17961:d43d] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
-2026-12-19 16:11:50.802 Df LireProust[17961:d42b] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
-2026-12-19 16:11:50.807 Df LireProust[17961:d42b] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
-2026-12-19 16:11:50.814 Df LireProust[17961:d42b] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
-2026-12-19 16:11:50.814 Df LireProust[17961:d42b] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
-2026-12-19 16:11:50.814 Df LireProust[17961:d42b] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
-2026-12-19 16:11:50.815 Df LireProust[17961:d42b] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
-2026-12-19 16:11:50.817 Df LireProust[17961:d42b] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
-2026-12-19 16:11:50.820 Df LireProust[17961:d42b] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
-2026-12-19 16:11:50.822 Df LireProust[17961:d42b] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
-2026-12-19 16:11:50.822 Df LireProust[17961:d42b] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
-2026-12-19 16:11:50.827 Df LireProust[17961:d42b] [com.apple.xpc:connection] [0x1019888c0] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
-2026-12-19 16:11:50.868 Df LireProust[17961:d42b] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
-2026-12-19 16:11:50.868 Df LireProust[17961:d42b] [com.apple.xpc:connection] [0x101988b40] activating connection: mach=false listener=false peer=false name=(anonymous)
-2026-12-19 16:11:50.870 Df LireProust[17961:d42b] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
-2026-12-19 16:11:50.873 Df LireProust[17961:d43b] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
-2026-12-19 16:11:50.874 Df LireProust[17961:d42b] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
-2026-12-19 16:11:50.874 Df LireProust[17961:d42b] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x101276cc0>
-2026-12-19 16:11:50.874 Df LireProust[17961:d42b] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x101276cc0>
-2026-12-19 16:11:50.874 Df LireProust[17961:d42b] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x1018a5e40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 855 (elapsed = 0).
-2026-12-19 16:11:50.875 Df LireProust[17961:d42b] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
-2026-12-19 16:11:50.875 Df LireProust[17961:d42b] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10127a030> (6C314181-522A-4778-88A1-CFF293CEB9FB)
-2026-12-19 16:11:50.876 Df LireProust[17961:d42b] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10127a030> (6C314181-522A-4778-88A1-CFF293CEB9FB)
-2026-12-19 16:11:50.876 Df LireProust[17961:d42b] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x101a5cfc0>; with scene: <UIWindowScene: 0x10127a030>
-2026-12-19 16:11:50.876 Df LireProust[17961:d42b] [com.apple.BacklightServices:scenes] 0x10185a640 setDelegate:<0x10185a730 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:fr.lireproust.app-default
-2026-12-19 16:11:50.877 Df LireProust[17961:d42b] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10127a030> (6C314181-522A-4778-88A1-CFF293CEB9FB)
-2026-12-19 16:11:50.877 Df LireProust[17961:d42b] [com.apple.UIKit:EventDeferring] [0x101a5d030] Initialized with scene: <UIWindowScene: 0x10127a030>; behavior: <_UIEventDeferringBehavior_iOS: 0x101957d60>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
-2026-12-19 16:11:50.879 Df LireProust[17961:d439] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
-2026-12-19 16:11:50.879 Df LireProust[17961:d42b] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x101879b60; process scope; status: target> was:none
-2026-12-19 16:11:50.879 Df LireProust[17961:d42b] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
-2026-12-19 16:11:50.879 Df LireProust[17961:d42b] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10127a030; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Afr.lireproust.app-default
-2026-12-19 16:11:50.879 Df LireProust[17961:d42b] [com.apple.UIKit:EventDeferring] [0x101a5d030] Scene target of event deferring environments did update: scene: 0x10127a030; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
-2026-12-19 16:11:50.879 Df LireProust[17961:d42b] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10127a030; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Afr.lireproust.app-default
-2026-12-19 16:11:50.879 Df LireProust[17961:d42b] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x10185a9a0: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
-2026-12-19 16:11:50.879 Df LireProust[17961:d42b] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
-2026-12-19 16:11:50.879 Df LireProust[17961:d42b] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10127a030; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10127a030: Window scene became target of keyboard environment
-2026-12-19 16:11:50.880 Df LireProust[17961:d42b] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10127a030> (6C314181-522A-4778-88A1-CFF293CEB9FB)
-2026-12-19 16:11:50.880 Df LireProust[17961:d42b] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10127a030> (6C314181-522A-4778-88A1-CFF293CEB9FB)
-2026-12-19 16:11:50.881 Df LireProust[17961:d42b] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10127a030> (6C314181-522A-4778-88A1-CFF293CEB9FB)
-2026-12-19 16:11:50.934 Df LireProust[17961:d42b] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10127a030> (6C314181-522A-4778-88A1-CFF293CEB9FB) Scene updated orientation preferences: none -> ( Pu Ll Lr )
-2026-12-19 16:11:50.937 Df LireProust[17961:d42b] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
-2026-12-19 16:11:50.938 Df LireProust[17961:d42b] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10127a030: Window became key in scene: UIWindow: 0x1019ac400; contextId: 0xA7FF73D: reason: UIWindowScene: 0x10127a030: Window requested to become key in scene: 0x1019ac400
-2026-12-19 16:11:50.938 Df LireProust[17961:d42b] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10127a030; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x1019ac400; reason: UIWindowScene: 0x10127a030: Window requested to become key in scene: 0x1019ac400
-2026-12-19 16:11:50.938 Df LireProust[17961:d42b] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x1019ac400; contextId: 0xA7FF73D; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Afr.lireproust.app-default
-2026-12-19 16:11:50.938 Df LireProust[17961:d42b] [com.apple.UIKit:EventDeferring] [0x101a5d030] Begin local event deferring requested for token: 0x10187a760; environments: 1; reason: UIWindowScene: 0x10127a030: Begin event deferring in keyboardFocus for window: 0x1019ac400
-2026-12-19 16:11:50.942 Df LireProust[17961:d42b] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10127a030> (6C314181-522A-4778-88A1-CFF293CEB9FB)
-2026-12-19 16:11:50.945 Df LireProust[17961:d42b] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:fr.lireproust.app-default  persistentID: 6C314181-522A-4778-88A1-CFF293CEB9FB
-2026-12-19 16:11:50.946 Df LireProust[17961:d42b] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
-2026-12-19 16:11:50.946 Df LireProust[17961:d42b] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
-2026-12-19 16:11:50.946 Df LireProust[17961:d42b] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
-2026-12-19 16:11:50.947 Df LireProust[17961:d42b] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
-2026-12-19 16:11:50.954 Df LireProust[17961:d42b] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10127a030> (6C314181-522A-4778-88A1-CFF293CEB9FB)
-2026-12-19 16:11:50.961 A  LireProust[17961:d42b] (CoreFoundation) Updating Key-Value Observers Of Preferences
-2026-12-19 16:11:50.964 Df LireProust[17961:d437] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
-2026-12-19 16:11:50.991 Df LireProust[17961:d437] [com.apple.xpc:session] [0x1019d2990] Session created.
-2026-12-19 16:11:50.991 Df LireProust[17961:d437] [com.apple.xpc:session] [0x1019d2990] Session created from connection [0x101bf08c0]
-2026-12-19 16:11:50.991 Df LireProust[17961:d437] [com.apple.xpc:connection] [0x101bf08c0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
-2026-12-19 16:11:51.010 Df LireProust[17961:d437] [com.apple.xpc:session] [0x1019d2990] Session activated
-2026-12-19 16:11:51.025 Df LireProust[17961:d437] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x101879b60; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Afr.lireproust.app-default; status: ancestor> was:target
-2026-12-19 16:11:51.249 Df LireProust[17961:d42b] [com.apple.xpc:connection] [0x101988dc0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
-2026-12-19 16:11:51.251 Df LireProust[17961:d42b] [com.apple.xpc:connection] [0x1019892c0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
-2026-12-19 16:11:51.251 Df LireProust[17961:d42b] [com.apple.xpc:connection] [0x101989400] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
-2026-12-19 16:11:51.306 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <LPSandroidx.compose.ui.window.OverlayInputView9: 0x10a030000; baseClass = UIScrollView; frame = (0 0; 0 0); > force:N
-2026-12-19 16:11:51.309 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _reloadInputViewsForKeyWindowSceneResponder: 1 force: 0, fromBecomeFirstResponder: 1 (automaticKeyboard: 1, reloadIdentifier: 720967A7-3873-4A88-8388-A9E556726454)
-2026-12-19 16:11:51.310 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder: <LPSandroidx.compose.ui.window.OverlayInputView9: 0x10a030000; baseClass = UIScrollView; frame = (0 0; 0 0); >, automaticKeyboard: 1, force: 0
-2026-12-19 16:11:51.310 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found custom inputView: <(null): 0x0>, customInputViewController: <(null): 0x0>
-2026-12-19 16:11:51.310 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found inputAccessoryView: <(null): 0x0>
-2026-12-19 16:11:51.310 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, responderRequiresKeyboard 0 (automaticKeyboardEnabled: 1, activeInstance: <(null): 0x0>, self.isOnScreen: 0, requiresKBWhenFirstResponder: 0)
-2026-12-19 16:11:51.310 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, useKeyboard 0 (allowsSystemInputView: 1, !inputView <(null): 0x0>, responderRequiresKeyboard 0)
-2026-12-19 16:11:51.310 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, configuring _responderWithoutAutomaticAppearanceEnabled: <(null): 0x0> (_automaticAppearEnabled: 1)
-2026-12-19 16:11:51.310 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, needsIVPlaceholder: 0, needsIAVPlaceholder: 0, needsInputSetWithPlaceholder: 0
-2026-12-19 16:11:51.311 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder returning: <<UIInputViewSet: 0x101b70780>; (empty)>
-2026-12-19 16:11:51.355 Df LireProust[17961:d42b] [com.apple.UIKit:TrackingElementWindowController] Change from input view set: (null)
-2026-12-19 16:11:51.356 Df LireProust[17961:d42b] [com.apple.UIKit:TrackingElementWindowController] Change to input view set: (null)
-2026-12-19 16:11:51.357 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardLayoutGuide] _moveGuideOffscreenAtEdge: 4
-2026-12-19 16:11:51.357 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardLayoutGuide] changeOffsetConstants: offset is changing to {0, 0} [previous offset: {-1, -1}]
-2026-12-19 16:11:51.358 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardLayoutGuide] changeSizingConstants: size is changing [not transitioning] to {402, 0} [previous size: {1, 0}]
-2026-12-19 16:11:51.384 Df LireProust[17961:d439] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
-2026-12-19 16:11:51.384 Df LireProust[17961:d439] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x1018a5e40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 855 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
-2026-12-19 16:11:51.384 Df LireProust[17961:d439] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x101276cc0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x1018a5e40>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 855 (elapsed = 0))
-2026-12-19 16:11:51.408 Df LireProust[17961:d439] [com.apple.xpc:connection] [0x10a0e4f00] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
-2026-12-19 16:11:51.663 Df LireProust[17961:d44e] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
-2026-12-19 16:11:51.682 Df LireProust[17961:d44e] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
-2026-12-19 16:11:51.682 Df LireProust[17961:d44e] [com.apple.CFNetwork:Default] Task <7D94E4A2-97B1-492E-8173-DFB0D92E77B8>.<1> resuming, timeouts(10.0, 10.0) qos(0x15) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
-2026-12-19 16:11:51.682 A  LireProust[17961:d44e] (CoreFoundation) Loading Preferences From User Session CFPrefsD
-2026-12-19 16:11:51.702 Df LireProust[17961:d43b] [com.apple.CFNetwork:Default] Connection 0: creating secure tcp or quic connection
-2026-12-19 16:11:51.705 Df LireProust[17961:d43b] [com.apple.CFNetwork:Default] Connection 1: enabling TLS
-2026-12-19 16:11:51.705 Df LireProust[17961:d43b] [com.apple.CFNetwork:Default] Connection 1: starting, TC(0x0)
-2026-12-19 16:11:51.706 Df LireProust[17961:d42b] [com.apple.xpc:connection] [0x10a0e5900] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
-2026-12-19 16:11:51.707 Df LireProust[17961:d43b] [com.apple.network:connection] [C1 72FE103B-D7F6-475B-9978-272EDB610BE6 Hostname#ee965817:443 quic-connection, url hash: 2dd33db9, definite, attribution: developer, context: com.apple.CFNetwork.NSURLSession.{3CDDB439-B9B9-4DAB-83AB-DA2CF50635FD}{(null)}{Y}{3}{0x0} (sensitive), proc: 95655070-76CB-38DC-8BF1-CB17121D0902, delegated upid: 0] start
-2026-12-19 16:11:51.709 Df LireProust[17961:d43b] [com.apple.network:connection] [C1 Hostname#ee965817:443 initial parent-flow ((null))] event: path:start @0.000s
-2026-12-19 16:11:51.711 Df LireProust[17961:d43b] [com.apple.network:connection] [C1 Hostname#ee965817:443 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.002s, uuid: F962B6CF-A071-4FC6-8E23-5C8DCEA8AC4A
-2026-12-19 16:11:51.712 Df LireProust[17961:d43b] [com.apple.network:connection] [C1 Hostname#ee965817:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.003s
-2026-12-19 16:11:51.712 Df LireProust[17961:d43b] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state preparing
-2026-12-19 16:11:51.713 Df LireProust[17961:d43b] [com.apple.network:connection] [C1 Hostname#ee965817:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_child @0.004s
-2026-12-19 16:11:51.713 Df LireProust[17961:d43b] [com.apple.network:connection] [C1.1 Hostname#ee965817:443 initial path ((null))] event: path:start @0.004s
-2026-12-19 16:11:51.714 Df LireProust[17961:d43b] [com.apple.network:connection] [C1.1 Hostname#ee965817:443 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.005s, uuid: F962B6CF-A071-4FC6-8E23-5C8DCEA8AC4A
-2026-12-19 16:11:51.714 Df LireProust[17961:d43b] [com.apple.network:connection] [C1.1 Hostname#ee965817:443 in_progress transform (satisfied (Path is satisfied), interface: en0)] event: transform:start @0.005s
-2026-12-19 16:11:51.716 Df LireProust[17961:d43b] [com.apple.network:connection] [C1.1.1 Hostname#ee965817:443 initial path ((null))] event: path:start @0.007s
-2026-12-19 16:11:51.716 Df LireProust[17961:d43b] [com.apple.network:connection] [C1.1.1 Hostname#ee965817:443 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.007s, uuid: 8B12043D-5C2E-4126-89B1-C7379E70C2E5
-2026-12-19 16:11:51.717 Df LireProust[17961:d43b] [com.apple.network:connection] [C1.1.1 Hostname#ee965817:443 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:start_dns @0.007s
-2026-12-19 16:11:51.717 Df LireProust[17961:d43b] [com.apple.CFNetwork:Default] Task <7D94E4A2-97B1-492E-8173-DFB0D92E77B8>.<1> setting up Connection 1
-2026-12-19 16:11:51.751 E  LireProust[17961:d42b] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 16:11:51.751 Df LireProust[17961:d42b] (libCoreFSCache.dylib) Invalidating cache
-2026-12-19 16:11:51.751 Df LireProust[17961:d42b] [com.apple.xpc:connection] [0x10a0e5cc0] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
-2026-12-19 16:11:51.768 Df LireProust[17961:d42b] [com.apple.xpc:connection] [0x10a0e5e00] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
-2026-12-19 16:11:51.768 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:51.816 Df LireProust[17961:d437] [com.apple.network:connection] nw_endpoint_resolver_update [C1.1.1 Hostname#ee965817:443 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for IPv4#9103cc16:443
-2026-12-19 16:11:51.816 Df LireProust[17961:d437] [com.apple.network:connection] [C1.1.1 Hostname#ee965817:443 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:receive_dns @0.107s
-2026-12-19 16:11:51.816 Df LireProust[17961:d437] [com.apple.network:connection] [C1.1.1.1 IPv4#9103cc16:443 initial path ((null))] event: path:start @0.107s
-2026-12-19 16:11:51.816 Df LireProust[17961:d437] [com.apple.network:connection] [C1.1.1.1 IPv4#9103cc16:443 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.107s, uuid: 841FC57D-8E8E-4ABB-AA9C-CF49995123D5
-2026-12-19 16:11:51.818 Df LireProust[17961:d436] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
-2026-12-19 16:11:51.818 Df LireProust[17961:d436] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x1018a46c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 855 (elapsed = 1), _expireHandler: (null)
-2026-12-19 16:11:51.818 Df LireProust[17961:d436] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x101276cc0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x1018a46c0>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 855 (elapsed = 1))
-2026-12-19 16:11:51.818 Df LireProust[17961:d436] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x101276cc0> for task identifier: 1
-2026-12-19 16:11:51.820 Df LireProust[17961:d437] [com.apple.network:connection] [C1.1.1.1 IPv4#9103cc16:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.111s
-2026-12-19 16:11:51.918 A  LireProust[17961:d437] (RunningBoardServices) didChangeInheritances
-2026-12-19 16:11:51.924 Df LireProust[17961:d43e] [com.apple.network:connection] nw_socket_handle_socket_event [C1.1.1.1:3] Socket received CONNECTED event
-2026-12-19 16:11:51.924 Df LireProust[17961:d43e] [com.apple.network:connection] nw_flow_connected [C1.1.1.1 IPv4#9103cc16:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] Transport protocol connected (socket)
-2026-12-19 16:11:51.924 Df LireProust[17961:d43e] [com.apple.network:connection] [C1.1.1.1 IPv4#9103cc16:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_transport @0.215s
-2026-12-19 16:11:51.932 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_session_apply_protocol_options_for_transport_block_invoke_2(2367) [C1.1.1.1:2][0x10a1a7760] TLS configured [server(0) min_version(0x0303) max_version(0x0304) name(redacted) tickets(false) false_start(false) enforce_ev(false) enforce_ats(false) ats_non_pfs_ciphersuite_allowed(false) cc_mode_enforced(false) ech(false) pqtls(true), pake(false) skip_ats_trust(false)]
-2026-12-19 16:11:51.932 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_context_info_handler(2806) [C1.1.1.1:2][0x10a1a7760] Client handshake started
-2026-12-19 16:11:51.932 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS client enter_early_data
-2026-12-19 16:11:51.932 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS client read_server_hello
-2026-12-19 16:11:52.031 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client read_hello_retry_request
-2026-12-19 16:11:52.031 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client read_server_hello
-2026-12-19 16:11:52.032 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client read_encrypted_extensions
-2026-12-19 16:11:52.032 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client read_certificate_request
-2026-12-19 16:11:52.032 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client read_server_certificate
-2026-12-19 16:11:52.032 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client read_server_certificate_verify
-2026-12-19 16:11:52.032 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async(2249) [C1.1.1.1:2][0x10a1a7760] Performing external trust evaluation
-2026-12-19 16:11:52.032 A  LireProust[17961:d43e] (Security) SecKeyCopyPublicBytes
-2026-12-19 16:11:52.032 Df LireProust[17961:d43e] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async_external(2234) [C1.1.1.1:2][0x10a1a7760] Asyncing for external verify block
-2026-12-19 16:11:52.032 Df LireProust[17961:d43e] [com.apple.CFNetwork:Default] Connection 1: asked to evaluate TLS Trust
-2026-12-19 16:11:52.034 Df LireProust[17961:d43e] [com.apple.CFNetwork:Default] Task <7D94E4A2-97B1-492E-8173-DFB0D92E77B8>.<1> auth completion disp=1 cred=0x0
-2026-12-19 16:11:52.034 Df LireProust[17961:d43e] [com.apple.securityd:trust] (Trust 0x10a274d80) No pending evals, starting
-2026-12-19 16:11:52.034 A  LireProust[17961:d43e] (Security) SecTrustEvaluateIfNecessaryFastAsync
-2026-12-19 16:11:52.034 Df LireProust[17961:d43e] [com.apple.securityd:keychain] System Keychain Always Supported set via feature flag to disabled
-2026-12-19 16:11:52.034 Df LireProust[17961:d43e] [com.apple.xpc:connection] [0x10a0e6080] activating connection: mach=true listener=false peer=false name=com.apple.trustd
-2026-12-19 16:11:52.035 Df LireProust[17961:d43e] [com.apple.xpc:connection] [0x10a0e61c0] activating connection: mach=true listener=false peer=false name=com.apple.trustd
-2026-12-19 16:11:52.035 Df LireProust[17961:d43e] [com.apple.securityd:trust] (Trust 0x10a274d80) Completed async eval kickoff
-2026-12-19 16:11:52.046 Df LireProust[17961:d436] [com.apple.securityd:trust] (Trust 0x10a274d80) trustd returned 4
-2026-12-19 16:11:52.046 Df LireProust[17961:d436] [com.apple.CFNetwork:Default] System Trust Evaluation yielded status(0)
-2026-12-19 16:11:52.046 Df LireProust[17961:d436] [com.apple.securityd:trust] (Trust 0x10a274c00) No pending evals, starting
-2026-12-19 16:11:52.046 A  LireProust[17961:d436] (Security) SecTrustEvaluateIfNecessaryFastAsync
-2026-12-19 16:11:52.047 Df LireProust[17961:d436] [com.apple.xpc:connection] [0x10a0e6300] activating connection: mach=true listener=false peer=false name=com.apple.trustd
-2026-12-19 16:11:52.047 Df LireProust[17961:d436] [com.apple.securityd:trust] (Trust 0x10a274c00) Completed async eval kickoff
-2026-12-19 16:11:52.047 Df LireProust[17961:d436] [com.apple.xpc:connection] [0x10a0e61c0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
-2026-12-19 16:11:52.051 Df LireProust[17961:d436] [com.apple.securityd:trust] (Trust 0x10a274c00) trustd returned 4
-2026-12-19 16:11:52.052 Df LireProust[17961:d436] [com.apple.CFNetwork:Default] Connection 1: TLS Trust result 0
-2026-12-19 16:11:52.052 Df LireProust[17961:d436] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async_external_block_invoke_3(2148) [C1.1.1.1:2][0x10a1a7760] Returning from external verify block with result: true
-2026-12-19 16:11:52.052 Df LireProust[17961:d436] [com.apple.network:boringssl] boringssl_context_certificate_verify_callback(2430) [C1.1.1.1:2][0x10a1a7760] Certificate verification result: OK
-2026-12-19 16:11:52.052 Df LireProust[17961:d436] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client read_server_finished
-2026-12-19 16:11:52.052 Df LireProust[17961:d436] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client send_end_of_early_data
-2026-12-19 16:11:52.052 Df LireProust[17961:d436] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client send_client_encrypted_extensions
-2026-12-19 16:11:52.052 Df LireProust[17961:d436] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client send_client_certificate
-2026-12-19 16:11:52.052 Df LireProust[17961:d436] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client complete_second_flight
-2026-12-19 16:11:52.052 Df LireProust[17961:d436] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS 1.3 client done
-2026-12-19 16:11:52.052 Df LireProust[17961:d436] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS client finish_client_handshake
-2026-12-19 16:11:52.052 Df LireProust[17961:d436] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10a1a7760] Client handshake state: TLS client done
-2026-12-19 16:11:52.053 Df LireProust[17961:d436] [com.apple.network:boringssl] boringssl_context_info_handler(2812) [C1.1.1.1:2][0x10a1a7760] Client handshake done
-2026-12-19 16:11:52.053 A  LireProust[17961:d436] (Security) SecKeyCopyPublicBytes
-2026-12-19 16:11:52.053 Df LireProust[17961:d436] [com.apple.network:boringssl] nw_protocol_boringssl_signal_connected(895) [C1.1.1.1:2][0x10a1a7760] TLS connected [server(0) version(0x0304) ciphersuite(TLS_AES_256_GCM_SHA384) group(0x001d) signature_alg(0x0804) alpn(h2) resumed(0) offered_ticket(0) in_early_data(0) early_data_accepted(0) false_started(0) ocsp_received(0) sct_received(0) connect_time(121ms) flight_time(100ms) rtt(99ms) write_stalls(0) read_stalls(2) pake(0x0000)]
-2026-12-19 16:11:52.053 Df LireProust[17961:d436] [com.apple.network:connection] nw_flow_connected [C1.1.1.1 IPv4#9103cc16:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (CFNetworkConnection-3489107746)
-2026-12-19 16:11:52.053 Df LireProust[17961:d436] [com.apple.network:connection] [C1.1.1.1 IPv4#9103cc16:443 ready socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.344s
-2026-12-19 16:11:52.053 Df LireProust[17961:d436] [com.apple.network:connection] [C1.1.1 Hostname#ee965817:443 ready resolver (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.344s
-2026-12-19 16:11:52.053 Df LireProust[17961:d436] [com.apple.network:connection] [C1.1 Hostname#ee965817:443 ready transform (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.344s
-2026-12-19 16:11:52.054 Df LireProust[17961:d436] [com.apple.network:connection] nw_flow_connected [C1 IPv4#9103cc16:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (endpoint_flow)
-2026-12-19 16:11:52.054 Df LireProust[17961:d436] [com.apple.network:connection] [C1 IPv4#9103cc16:443 ready parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_connect @0.345s
-2026-12-19 16:11:52.054 Df LireProust[17961:d436] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state ready
-2026-12-19 16:11:52.055 Df LireProust[17961:d436] [com.apple.xpc:connection] [0x10a0e6300] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
-2026-12-19 16:11:52.055 Df LireProust[17961:d436] [com.apple.CFNetwork:Default] Connection 1: connected successfully
-2026-12-19 16:11:52.055 Df LireProust[17961:d436] [com.apple.CFNetwork:Default] Connection 1: TLS handshake complete
-2026-12-19 16:11:52.055 Df LireProust[17961:d436] [com.apple.CFNetwork:Default] Connection 1: ready C(N) E(N)
-2026-12-19 16:11:52.056 Df LireProust[17961:d436] [com.apple.network:connection] [C1] event: client:connection_reused @0.347s
-2026-12-19 16:11:52.056 Df LireProust[17961:d436] [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is false
-2026-12-19 16:11:52.056 Df LireProust[17961:d436] [com.apple.CFNetwork:Default] Task <7D94E4A2-97B1-492E-8173-DFB0D92E77B8>.<1> now using Connection 1
-2026-12-19 16:11:52.056 Df LireProust[17961:d436] [com.apple.CFNetwork:Default] Task <7D94E4A2-97B1-492E-8173-DFB0D92E77B8>.<1> sent request, body N 0
-2026-12-19 16:11:52.156 A  LireProust[17961:d439] (Security) SecKeyCopyPublicBytes
-2026-12-19 16:11:52.164 A  LireProust[17961:d439] (Security) SecKeyCopyPublicBytes
-2026-12-19 16:11:52.197 Df LireProust[17961:d439] [com.apple.CFNetwork:Default] Task <7D94E4A2-97B1-492E-8173-DFB0D92E77B8>.<1> received response, status 404 content U
-2026-12-19 16:11:52.197 Df LireProust[17961:d439] [com.apple.CFNetwork:Default] Task <7D94E4A2-97B1-492E-8173-DFB0D92E77B8>.<1> done using Connection 1
-2026-12-19 16:11:52.197 Df LireProust[17961:d439] [com.apple.network:connection] [C1] event: client:connection_idle @0.488s
-2026-12-19 16:11:52.198 Df LireProust[17961:d439] [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is true
-2026-12-19 16:11:52.206 Df LireProust[17961:d439] [com.apple.CFNetwork:Default] Task <7D94E4A2-97B1-492E-8173-DFB0D92E77B8>.<1> response ended
-2026-12-19 16:11:52.206 Df LireProust[17961:d439] [com.apple.CFNetwork:Summary] Task <7D94E4A2-97B1-492E-8173-DFB0D92E77B8>.<1> summary for task success {transaction_duration_ms=507, response_status=404, connection=1, protocol="h2", domain_lookup_duration_ms=100, connect_duration_ms=234, secure_connection_duration_ms=121, private_relay=false, request_start_ms=357, request_duration_ms=0, response_start_ms=498, response_duration_ms=9, request_bytes=123, request_throughput_kbps=4135, response_bytes=2358, response_throughput_kbps=2075, cache_hit=false}
-2026-12-19 16:11:52.206 Df LireProust[17961:d439] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
-2026-12-19 16:11:52.206 Df LireProust[17961:d438] [com.apple.CFNetwork:Default] Task <7D94E4A2-97B1-492E-8173-DFB0D92E77B8>.<1> finished successfully
-2026-12-19 16:11:52.208 A  LireProust[17961:d44e] (CoreFoundation) Loading Preferences From User Session CFPrefsD
-2026-12-19 16:11:52.209 A  LireProust[17961:d44e] (CoreFoundation) Loading Preferences From User Session CFPrefsD
-2026-12-19 16:11:52.210 A  LireProust[17961:d44e] (CoreFoundation) Loading Preferences From User Session CFPrefsD
-2026-12-19 16:11:52.210 A  LireProust[17961:d44e] (CoreFoundation) Loading Preferences From User Session CFPrefsD
-2026-12-19 16:11:52.210 A  LireProust[17961:d44e] (CoreFoundation) Loading Preferences From User Session CFPrefsD
-2026-12-19 16:11:52.211 A  LireProust[17961:d44e] (CoreFoundation) Loading Preferences From User Session CFPrefsD
-2026-12-19 16:11:52.933 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:52.953 E  LireProust[17961:d42b] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
-2026-12-19 16:11:52.953 Df LireProust[17961:d42b] (libCoreFSCache.dylib) Invalidating cache
-2026-12-19 16:11:52.953 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:52.973 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:52.986 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.000 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.015 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.017 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.027 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.069 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.100 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.103 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.114 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.125 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.175 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.177 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.185 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.201 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.215 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.218 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.227 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.249 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.256 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.266 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.281 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.284 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.291 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.302 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.328 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.330 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.336 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.347 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.367 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.369 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.377 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.386 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.397 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.399 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.405 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.414 A  LireProust[17961:d43b] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.437 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.439 A  LireProust[17961:d437] (Metal) Metal Compiling Shader
-2026-12-19 16:11:53.653 E  LireProust[17961:d437] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
-2026-12-19 16:11:53.653 Df LireProust[17961:d42b] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [D27AFA1F-762A-4798-8050-A217ECB79702] (reporting strategy default)>
-2026-12-19 16:11:53.653 Df LireProust[17961:d42b] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [79483D8B-0047-4C85-9D76-3CB8F42373DD] (reporting strategy default)>
-2026-12-19 16:11:53.653 Df LireProust[17961:d42b] [com.apple.network:activity] Set activity <nw_activity 50:1 [D27AFA1F-762A-4798-8050-A217ECB79702] (reporting strategy default)> as the global parent
-2026-12-19 16:11:53.656 Df LireProust[17961:d42b] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
-2026-12-19 16:11:53.657 A  LireProust[17961:d437] (RunningBoardServices) didChangeInheritances
-2026-12-19 16:11:53.658 Df LireProust[17961:d42b] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:fr.lireproust.app-default  persistentID: 6C314181-522A-4778-88A1-CFF293CEB9FB
-2026-12-19 16:11:53.658 Df LireProust[17961:d42b] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10127a030> (6C314181-522A-4778-88A1-CFF293CEB9FB)
-2026-12-19 16:11:53.666 A  LireProust[17961:d437] (RunningBoardServices) didChangeInheritances
-2026-12-19 16:11:53.667 Df LireProust[17961:d42b] [com.apple.UIKit:EventDeferring] [0x101a5d030] Scene target of event deferring environments did update: scene: 0x10127a030; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
-2026-12-19 16:11:53.667 Df LireProust[17961:d42b] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10127a030; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Afr.lireproust.app-default
-2026-12-19 16:11:53.668 Df LireProust[17961:d42b] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
-2026-12-19 16:11:53.671 Df LireProust[17961:d42b] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10127a030> (6C314181-522A-4778-88A1-CFF293CEB9FB)
-2026-12-19 16:11:53.673 Df LireProust[17961:d42b] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:fr.lireproust.app-default  persistentID: 6C314181-522A-4778-88A1-CFF293CEB9FB
-2026-12-19 16:11:53.673 Df LireProust[17961:d42b] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
-2026-12-19 16:11:53.673 Df LireProust[17961:d42b] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
-2026-12-19 16:11:53.674 Df LireProust[17961:d42b] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
-2026-12-19 16:11:53.676 Df LireProust[17961:d42b] [com.apple.KeyboardArbiter:Client] startConnection
-2026-12-19 16:11:53.677 Df LireProust[17961:d42b] [com.apple.xpc:connection] [0x10a0e4280] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
-2026-12-19 16:11:53.681 Df LireProust[17961:d42b] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
-2026-12-19 16:11:53.681 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
-2026-12-19 16:11:53.681 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <LPSandroidx.compose.ui.window.OverlayInputView9: 0x10a030000; baseClass = UIScrollView; frame = (0 0; 402 874); > force:Y
-2026-12-19 16:11:53.681 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _reloadInputViewsForKeyWindowSceneResponder: 1 force: 1, fromBecomeFirstResponder: 0 (automaticKeyboard: 1, reloadIdentifier: A9A1A340-AC3E-45EA-8D73-45B591C7FAEE)
-2026-12-19 16:11:53.681 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder: <LPSandroidx.compose.ui.window.OverlayInputView9: 0x10a030000; baseClass = UIScrollView; frame = (0 0; 402 874); >, automaticKeyboard: 1, force: 1
-2026-12-19 16:11:53.681 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found custom inputView: <(null): 0x0>, customInputViewController: <(null): 0x0>
-2026-12-19 16:11:53.682 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found inputAccessoryView: <(null): 0x0>
-2026-12-19 16:11:53.682 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, responderRequiresKeyboard 0 (automaticKeyboardEnabled: 1, activeInstance: <(null): 0x0>, self.isOnScreen: 0, requiresKBWhenFirstResponder: 0)
-2026-12-19 16:11:53.682 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, useKeyboard 0 (allowsSystemInputView: 1, !inputView <(null): 0x0>, responderRequiresKeyboard 0)
-2026-12-19 16:11:53.682 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, configuring _responderWithoutAutomaticAppearanceEnabled: <(null): 0x0> (_automaticAppearEnabled: 1)
-2026-12-19 16:11:53.682 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, needsIVPlaceholder: 0, needsIAVPlaceholder: 0, needsInputSetWithPlaceholder: 0
-2026-12-19 16:11:53.682 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder returning: <<UIInputViewSet: 0x101b72ac0>; (empty)>
-2026-12-19 16:11:53.683 Df LireProust[17961:d42b] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x101b72ac0>; (empty)> windowScene: <UIWindowScene: 0x10127a030; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: 6C314181-522A-4778-88A1-CFF293CEB9FB; activationState: UISceneActivationStateForegroundActive>
-2026-12-19 16:11:53.683 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardSceneDelegate] [Interface Orientation] was:Interface Unknown now:UIInterfaceOrientationPortrait reason:Using key window scene
-2026-12-19 16:11:53.686 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
-2026-12-19 16:11:53.686 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards prepareToMoveKeyboard:withIAV:isIAVRelevant:showing:notifyRemote:forScene:] position: {{0, 0}, {0, 0}} visible: 0; notifyRemote: 0; isMinimized: NO
-2026-12-19 16:11:53.687 Df LireProust[17961:d42b] [com.apple.UIKit:KeyboardVisualMode] Show keyboard with visual mode windowed (0)
-2026-12-19 16:11:53.859 A  LireProust[17961:d437] (RunningBoardServices) didChangeInheritances
-2026-12-19 16:11:53.893 Df LireProust[17961:d42b] [com.apple.network:activity] <nw_activity 50:1 [D27AFA1F-762A-4798-8050-A217ECB79702] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3587ms
-2026-12-19 16:11:53.893 Df LireProust[17961:d42b] [com.apple.network:activity] <nw_activity 50:2 [79483D8B-0047-4C85-9D76-3CB8F42373DD] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 3587ms
-2026-12-19 16:11:53.893 Df LireProust[17961:d42b] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [D27AFA1F-762A-4798-8050-A217ECB79702] (global parent) (reporting strategy default) complete (reason success)>
-2026-12-19 16:11:53.893 Df LireProust[17961:d42b] [com.apple.network:activity] Unset the global parent activity
-2026-12-19 16:11:53.893 Df LireProust[17961:d42b] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
-2026-12-19 16:11:53.893 E  LireProust[17961:d438] [com.apple.app_launch_measurement:General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
-2026-12-19 16:12:00.947 A  LireProust[17961:d439] (Metal) Metal Compiling Shader
-2026-12-19 16:12:01.004 A  LireProust[17961:d439] (Metal) Metal Compiling Shader
-2026-12-19 16:12:01.025 A  LireProust[17961:d931] (Metal) Metal Compiling Shader
-2026-12-19 16:12:01.035 A  LireProust[17961:d931] (Metal) Metal Compiling Shader
-2026-12-19 16:12:01.085 A  LireProust[17961:d931] (Metal) Metal Compiling Shader
-2026-12-19 16:12:01.088 A  LireProust[17961:d439] (Metal) Metal Compiling Shader
+2026-12-19 17:46:50.798 Df LireProust[16904:ca74] [com.apple.xpc:connection] [0x103812600] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-19 17:46:50.799 Df LireProust[16904:ca6a] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-19 17:46:50.805 Df LireProust[16904:ca77] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-19 17:46:50.806 Df LireProust[16904:ca77] [com.apple.xpc:connection] [0x103d58140] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-19 17:46:50.806 Df LireProust[16904:ca74] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-19 17:46:50.806 Df LireProust[16904:ca74] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-19 17:46:50.806 Df LireProust[16904:ca74] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x1038173b0>
+2026-12-19 17:46:50.813 Df LireProust[16904:ca74] [com.apple.runningboard:connection] Initializing connection
+2026-12-19 17:46:50.813 Df LireProust[16904:ca74] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-19 17:46:50.814 Df LireProust[16904:ca74] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-19 17:46:50.814 Df LireProust[16904:ca74] [com.apple.xpc:connection] [0x103d58280] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-19 17:46:50.814 Df LireProust[16904:ca7b] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-19 17:46:50.817 Df LireProust[16904:ca7b] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-19 17:46:50.817 Df LireProust[16904:ca7b] [com.apple.runningboard:connection] Identity resolved as app<fr.lireproust.app((null))>
+2026-12-19 17:46:50.817 Df LireProust[16904:ca6a] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-19 17:46:50.817 Df LireProust[16904:ca6a] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-19 17:46:50.817 Df LireProust[16904:ca6a] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-19 17:46:50.817 Df LireProust[16904:ca74] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1038173b0>
+2026-12-19 17:46:50.818 Df LireProust[16904:ca74] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x103cac940>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 737 (elapsed = 0).
+2026-12-19 17:46:50.818 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-19 17:46:50.818 Df LireProust[16904:ca6a] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-19 17:46:50.818 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-19 17:46:50.819 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-19 17:46:50.819 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-19 17:46:50.819 Df LireProust[16904:ca6a] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x103d244e0; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-19 17:46:50.819 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-19 17:46:50.819 Df LireProust[16904:ca6a] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x103cf8820 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-19 17:46:50.819 Df LireProust[16904:ca6a] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x103cf8820 com.apple.frontboard.systemappservices> sent handshake
+2026-12-19 17:46:50.819 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-19 17:46:50.819 Df LireProust[16904:ca6a] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x103d24da0>
+2026-12-19 17:46:50.821 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-19 17:46:50.822 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-19 17:46:50.823 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-19 17:46:50.825 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-19 17:46:50.825 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-19 17:46:50.825 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-19 17:46:50.826 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-19 17:46:50.826 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-19 17:46:50.826 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-19 17:46:50.827 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-19 17:46:50.828 Df LireProust[16904:ca6a] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x103d58500> for initial
+2026-12-19 17:46:50.828 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-19 17:46:50.828 Df LireProust[16904:ca6a] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x103d58500> for CADisplay KVO
+2026-12-19 17:46:50.830 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-19 17:46:50.831 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-19 17:46:50.831 Df LireProust[16904:ca6a] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-19 17:46:50.831 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-19 17:46:50.831 Df LireProust[16904:ca6a] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-19 17:46:50.832 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-19 17:46:50.834 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-19 17:46:50.834 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-19 17:46:50.835 Df LireProust[16904:ca74] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-19 17:46:50.836 Df LireProust[16904:ca6a] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-19 17:46:50.836 Df LireProust[16904:ca79] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-19 17:46:50.836 Df LireProust[16904:ca6a] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-19 17:46:50.836 Df LireProust[16904:ca6a] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-19 17:46:50.836 Df LireProust[16904:ca6a] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-19 17:46:50.837 Df LireProust[16904:ca6a] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-19 17:46:50.837 Df LireProust[16904:ca79] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-19 17:46:50.839 Df LireProust[16904:ca6a] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-19 17:46:50.840 Df LireProust[16904:ca6a] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-19 17:46:50.840 Df LireProust[16904:ca6a] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-19 17:46:50.840 Df LireProust[16904:ca6a] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-19 17:46:50.841 Df LireProust[16904:ca79] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-19 17:46:50.841 Df LireProust[16904:ca79] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-19 17:46:50.841 Df LireProust[16904:ca79] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-19 17:46:50.843 Df LireProust[16904:ca6a] [com.apple.xpc:connection] [0x103d58a00] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-19 17:46:50.844 A  LireProust[16904:ca78] (RunningBoardServices) didChangeInheritances
+2026-12-19 17:46:50.845 A  LireProust[16904:ca76] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-19 17:46:50.941 Df LireProust[16904:ca6a] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-19 17:46:50.941 Df LireProust[16904:ca6a] [com.apple.xpc:connection] [0x103d58c80] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-19 17:46:50.944 Df LireProust[16904:ca6a] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-19 17:46:50.953 Df LireProust[16904:ca6a] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-19 17:46:50.953 Df LireProust[16904:ca6a] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x1038173b0>
+2026-12-19 17:46:50.953 Df LireProust[16904:ca6a] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x1038173b0>
+2026-12-19 17:46:50.954 Df LireProust[16904:ca6a] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x103e755c0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 737 (elapsed = 0).
+2026-12-19 17:46:50.954 Df LireProust[16904:ca6a] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-12-19 17:46:50.955 Df LireProust[16904:ca6a] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x10381af30> (A9F61BF5-3F53-4793-93D7-AE3D42E2970E)
+2026-12-19 17:46:50.956 Df LireProust[16904:ca6a] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10381af30> (A9F61BF5-3F53-4793-93D7-AE3D42E2970E)
+2026-12-19 17:46:50.956 Df LireProust[16904:ca6a] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x103e70e00>; with scene: <UIWindowScene: 0x10381af30>
+2026-12-19 17:46:50.956 Df LireProust[16904:ca6a] [com.apple.BacklightServices:scenes] 0x103c5b510 setDelegate:<0x103c5b480 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:fr.lireproust.app-default
+2026-12-19 17:46:50.957 Df LireProust[16904:ca6a] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10381af30> (A9F61BF5-3F53-4793-93D7-AE3D42E2970E)
+2026-12-19 17:46:50.958 Df LireProust[16904:ca6a] [com.apple.UIKit:EventDeferring] [0x103e70fc0] Initialized with scene: <UIWindowScene: 0x10381af30>; behavior: <_UIEventDeferringBehavior_iOS: 0x103d27d80>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-19 17:46:50.959 Df LireProust[16904:ca79] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-19 17:46:50.961 Df LireProust[16904:ca6a] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x103c7b0c0; process scope; status: target> was:none
+2026-12-19 17:46:50.961 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-19 17:46:50.961 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10381af30; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Afr.lireproust.app-default
+2026-12-19 17:46:50.961 Df LireProust[16904:ca6a] [com.apple.UIKit:EventDeferring] [0x103e70fc0] Scene target of event deferring environments did update: scene: 0x10381af30; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-19 17:46:50.961 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10381af30; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Afr.lireproust.app-default
+2026-12-19 17:46:50.961 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x103c5adf0: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-19 17:46:50.961 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-19 17:46:50.961 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10381af30; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10381af30: Window scene became target of keyboard environment
+2026-12-19 17:46:50.961 Df LireProust[16904:ca6a] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10381af30> (A9F61BF5-3F53-4793-93D7-AE3D42E2970E)
+2026-12-19 17:46:50.962 Df LireProust[16904:ca6a] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10381af30> (A9F61BF5-3F53-4793-93D7-AE3D42E2970E)
+2026-12-19 17:46:50.963 Df LireProust[16904:ca76] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-19 17:46:50.965 Df LireProust[16904:ca6a] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10381af30> (A9F61BF5-3F53-4793-93D7-AE3D42E2970E)
+2026-12-19 17:46:51.059 Df LireProust[16904:ca6a] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10381af30> (A9F61BF5-3F53-4793-93D7-AE3D42E2970E) Scene updated orientation preferences: none -> ( Pu Ll Lr )
+2026-12-19 17:46:51.070 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-19 17:46:51.070 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10381af30: Window became key in scene: UIWindow: 0x103da4400; contextId: 0x1042C23F: reason: UIWindowScene: 0x10381af30: Window requested to become key in scene: 0x103da4400
+2026-12-19 17:46:51.070 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10381af30; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x103da4400; reason: UIWindowScene: 0x10381af30: Window requested to become key in scene: 0x103da4400
+2026-12-19 17:46:51.070 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x103da4400; contextId: 0x1042C23F; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Afr.lireproust.app-default
+2026-12-19 17:46:51.070 Df LireProust[16904:ca6a] [com.apple.UIKit:EventDeferring] [0x103e70fc0] Begin local event deferring requested for token: 0x103c782a0; environments: 1; reason: UIWindowScene: 0x10381af30: Begin event deferring in keyboardFocus for window: 0x103da4400
+2026-12-19 17:46:51.074 Df LireProust[16904:ca6a] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10381af30> (A9F61BF5-3F53-4793-93D7-AE3D42E2970E)
+2026-12-19 17:46:51.075 Df LireProust[16904:ca74] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x103c7b0c0; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Afr.lireproust.app-default; status: ancestor> was:target
+2026-12-19 17:46:51.077 Df LireProust[16904:ca6a] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:fr.lireproust.app-default  persistentID: A9F61BF5-3F53-4793-93D7-AE3D42E2970E
+2026-12-19 17:46:51.078 Df LireProust[16904:ca6a] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-19 17:46:51.078 Df LireProust[16904:ca6a] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-19 17:46:51.078 Df LireProust[16904:ca6a] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-19 17:46:51.078 Df LireProust[16904:ca6a] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-19 17:46:51.081 Df LireProust[16904:ca6a] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10381af30> (A9F61BF5-3F53-4793-93D7-AE3D42E2970E)
+2026-12-19 17:46:51.096 A  LireProust[16904:ca6a] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-19 17:46:51.113 Df LireProust[16904:ca74] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-19 17:46:51.135 Df LireProust[16904:ca74] [com.apple.xpc:session] [0x103dae8a0] Session created.
+2026-12-19 17:46:51.136 Df LireProust[16904:ca74] [com.apple.xpc:session] [0x103dae8a0] Session created from connection [0x103fcc8c0]
+2026-12-19 17:46:51.136 Df LireProust[16904:ca74] [com.apple.xpc:connection] [0x103fcc8c0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-19 17:46:51.151 Df LireProust[16904:ca74] [com.apple.xpc:session] [0x103dae8a0] Session activated
+2026-12-19 17:46:51.478 Df LireProust[16904:ca77] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-19 17:46:51.479 Df LireProust[16904:ca77] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x103e755c0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 737 (elapsed = 0), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-19 17:46:51.479 Df LireProust[16904:ca77] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1038173b0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x103e755c0>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 737 (elapsed = 0))
+2026-12-19 17:46:51.567 Df LireProust[16904:ca6a] [com.apple.xpc:connection] [0x103d58f00] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-19 17:46:51.570 Df LireProust[16904:ca6a] [com.apple.xpc:connection] [0x103d592c0] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-19 17:46:51.570 Df LireProust[16904:ca6a] [com.apple.xpc:connection] [0x103d59400] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-19 17:46:51.695 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <LPSandroidx.compose.ui.window.OverlayInputView9: 0x103e28000; baseClass = UIScrollView; frame = (0 0; 0 0); > force:N
+2026-12-19 17:46:51.697 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _reloadInputViewsForKeyWindowSceneResponder: 1 force: 0, fromBecomeFirstResponder: 1 (automaticKeyboard: 1, reloadIdentifier: BB6EA45D-E53B-49C3-8353-6B8273D71EE0)
+2026-12-19 17:46:51.698 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder: <LPSandroidx.compose.ui.window.OverlayInputView9: 0x103e28000; baseClass = UIScrollView; frame = (0 0; 0 0); >, automaticKeyboard: 1, force: 0
+2026-12-19 17:46:51.698 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found custom inputView: <(null): 0x0>, customInputViewController: <(null): 0x0>
+2026-12-19 17:46:51.698 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found inputAccessoryView: <(null): 0x0>
+2026-12-19 17:46:51.699 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, responderRequiresKeyboard 0 (automaticKeyboardEnabled: 1, activeInstance: <(null): 0x0>, self.isOnScreen: 0, requiresKBWhenFirstResponder: 0)
+2026-12-19 17:46:51.699 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, useKeyboard 0 (allowsSystemInputView: 1, !inputView <(null): 0x0>, responderRequiresKeyboard 0)
+2026-12-19 17:46:51.699 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, configuring _responderWithoutAutomaticAppearanceEnabled: <(null): 0x0> (_automaticAppearEnabled: 1)
+2026-12-19 17:46:51.699 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, needsIVPlaceholder: 0, needsIAVPlaceholder: 0, needsInputSetWithPlaceholder: 0
+2026-12-19 17:46:51.699 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder returning: <<UIInputViewSet: 0x103f48780>; (empty)>
+2026-12-19 17:46:51.761 Df LireProust[16904:ca6a] [com.apple.UIKit:TrackingElementWindowController] Change from input view set: (null)
+2026-12-19 17:46:51.761 Df LireProust[16904:ca6a] [com.apple.UIKit:TrackingElementWindowController] Change to input view set: (null)
+2026-12-19 17:46:51.767 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardLayoutGuide] _moveGuideOffscreenAtEdge: 4
+2026-12-19 17:46:51.767 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardLayoutGuide] changeOffsetConstants: offset is changing to {0, 0} [previous offset: {-1, -1}]
+2026-12-19 17:46:51.768 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardLayoutGuide] changeSizingConstants: size is changing [not transitioning] to {402, 0} [previous size: {1, 0}]
+2026-12-19 17:46:51.843 Df LireProust[16904:ca77] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-19 17:46:51.843 Df LireProust[16904:ca77] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x103cac940>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 737 (elapsed = 1), _expireHandler: (null)
+2026-12-19 17:46:51.843 Df LireProust[16904:ca77] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x1038173b0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x103cac940>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 737 (elapsed = 1))
+2026-12-19 17:46:51.843 Df LireProust[16904:ca77] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x1038173b0> for task identifier: 1
+2026-12-19 17:46:51.865 Df LireProust[16904:ca76] [com.apple.xpc:connection] [0x10c0c5040] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-19 17:46:51.986 A  LireProust[16904:ca76] (RunningBoardServices) didChangeInheritances
+2026-12-19 17:46:52.187 Df LireProust[16904:ca6a] [com.apple.xpc:connection] [0x10c0c57c0] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-19 17:46:52.439 E  LireProust[16904:ca6a] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-19 17:46:52.440 Df LireProust[16904:ca6a] (libCoreFSCache.dylib) Invalidating cache
+2026-12-19 17:46:52.441 Df LireProust[16904:ca6a] [com.apple.xpc:connection] [0x10c0c5900] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-19 17:46:52.882 Df LireProust[16904:ca6a] [com.apple.xpc:connection] [0x10c0c5a40] activating connection: mach=false listener=false peer=false name=com.apple.MTLCompilerService
+2026-12-19 17:46:52.882 Df LireProust[16904:cab2] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-19 17:46:52.882 A  LireProust[16904:ca74] (Metal) Metal Compiling Shader
+2026-12-19 17:46:52.882 Df LireProust[16904:cab2] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-19 17:46:52.883 Df LireProust[16904:cab2] [com.apple.CFNetwork:Default] Task <114A24A2-D34B-46B1-BFDB-7956F352486A>.<1> resuming, timeouts(10.0, 10.0) qos(0x15) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-19 17:46:52.883 A  LireProust[16904:cab2] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-19 17:46:52.891 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Connection 0: creating secure tcp or quic connection
+2026-12-19 17:46:52.944 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Connection 1: enabling TLS
+2026-12-19 17:46:52.944 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Connection 1: starting, TC(0x0)
+2026-12-19 17:46:52.948 Df LireProust[16904:ca79] [com.apple.network:connection] [C1 54F29F18-87EA-4A85-9CA1-FC81EC3FA061 Hostname#3aab83bc:443 quic-connection, url hash: 4293f2d2, definite, attribution: developer, context: com.apple.CFNetwork.NSURLSession.{F460A033-ED59-42D3-A1F8-C9CB07007332}{(null)}{Y}{3}{0x0} (sensitive), proc: 95655070-76CB-38DC-8BF1-CB17121D0902, delegated upid: 0] start
+2026-12-19 17:46:52.948 Df LireProust[16904:ca79] [com.apple.network:connection] [C1 Hostname#3aab83bc:443 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-19 17:46:52.997 Df LireProust[16904:ca79] [com.apple.network:connection] [C1 Hostname#3aab83bc:443 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.048s, uuid: 29883ECA-0F4F-48F2-A391-CA4A2FAD1978
+2026-12-19 17:46:52.998 Df LireProust[16904:ca79] [com.apple.network:connection] [C1 Hostname#3aab83bc:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.050s
+2026-12-19 17:46:52.999 Df LireProust[16904:ca79] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state preparing
+2026-12-19 17:46:53.000 Df LireProust[16904:ca79] [com.apple.network:connection] [C1 Hostname#3aab83bc:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_child @0.052s
+2026-12-19 17:46:53.082 Df LireProust[16904:ca79] [com.apple.network:connection] [C1.1 Hostname#3aab83bc:443 initial path ((null))] event: path:start @0.134s
+2026-12-19 17:46:53.082 Df LireProust[16904:ca79] [com.apple.network:connection] [C1.1 Hostname#3aab83bc:443 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.134s, uuid: 29883ECA-0F4F-48F2-A391-CA4A2FAD1978
+2026-12-19 17:46:53.082 Df LireProust[16904:ca79] [com.apple.network:connection] [C1.1 Hostname#3aab83bc:443 in_progress transform (satisfied (Path is satisfied), interface: en0)] event: transform:start @0.134s
+2026-12-19 17:46:53.096 Df LireProust[16904:ca79] [com.apple.network:connection] [C1.1.1 Hostname#3aab83bc:443 initial path ((null))] event: path:start @0.147s
+2026-12-19 17:46:53.097 Df LireProust[16904:ca79] [com.apple.network:connection] [C1.1.1 Hostname#3aab83bc:443 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.149s, uuid: 1174C7FF-0496-4814-A532-03A64D07129C
+2026-12-19 17:46:53.098 Df LireProust[16904:ca79] [com.apple.network:connection] [C1.1.1 Hostname#3aab83bc:443 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:start_dns @0.150s
+2026-12-19 17:46:53.103 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Task <114A24A2-D34B-46B1-BFDB-7956F352486A>.<1> setting up Connection 1
+2026-12-19 17:46:53.115 Df LireProust[16904:ca76] [com.apple.network:connection] nw_endpoint_resolver_update [C1.1.1 Hostname#3aab83bc:443 in_progress resolver (satisfied (Path is satisfied), interface: en0)] Adding endpoint handler for IPv4#92aca5e7:443
+2026-12-19 17:46:53.115 Df LireProust[16904:ca76] [com.apple.network:connection] [C1.1.1 Hostname#3aab83bc:443 in_progress resolver (satisfied (Path is satisfied), interface: en0)] event: resolver:receive_dns @0.166s
+2026-12-19 17:46:53.115 Df LireProust[16904:ca76] [com.apple.network:connection] [C1.1.1.1 IPv4#92aca5e7:443 initial path ((null))] event: path:start @0.167s
+2026-12-19 17:46:53.115 Df LireProust[16904:ca76] [com.apple.network:connection] [C1.1.1.1 IPv4#92aca5e7:443 waiting path (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.167s, uuid: 6FDE6B25-5975-41DC-ADBC-F72D8746E80D
+2026-12-19 17:46:53.120 Df LireProust[16904:ca76] [com.apple.network:connection] [C1.1.1.1 IPv4#92aca5e7:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.172s
+2026-12-19 17:46:53.282 Df LireProust[16904:ca76] [com.apple.network:connection] nw_socket_handle_socket_event [C1.1.1.1:3] Socket received CONNECTED event
+2026-12-19 17:46:53.283 Df LireProust[16904:ca76] [com.apple.network:connection] nw_flow_connected [C1.1.1.1 IPv4#92aca5e7:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] Transport protocol connected (socket)
+2026-12-19 17:46:53.283 Df LireProust[16904:ca76] [com.apple.network:connection] [C1.1.1.1 IPv4#92aca5e7:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_transport @0.335s
+2026-12-19 17:46:53.288 Df LireProust[16904:ca76] [com.apple.network:boringssl] boringssl_session_apply_protocol_options_for_transport_block_invoke_2(2367) [C1.1.1.1:2][0x10c191960] TLS configured [server(0) min_version(0x0303) max_version(0x0304) name(redacted) tickets(false) false_start(false) enforce_ev(false) enforce_ats(false) ats_non_pfs_ciphersuite_allowed(false) cc_mode_enforced(false) ech(false) pqtls(true), pake(false) skip_ats_trust(false)]
+2026-12-19 17:46:53.288 Df LireProust[16904:ca76] [com.apple.network:boringssl] boringssl_context_info_handler(2806) [C1.1.1.1:2][0x10c191960] Client handshake started
+2026-12-19 17:46:53.289 Df LireProust[16904:ca76] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS client enter_early_data
+2026-12-19 17:46:53.290 Df LireProust[16904:ca76] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS client read_server_hello
+2026-12-19 17:46:53.468 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client read_hello_retry_request
+2026-12-19 17:46:53.468 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client read_server_hello
+2026-12-19 17:46:53.468 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client read_encrypted_extensions
+2026-12-19 17:46:53.469 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client read_certificate_request
+2026-12-19 17:46:53.469 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client read_server_certificate
+2026-12-19 17:46:53.469 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client read_server_certificate_verify
+2026-12-19 17:46:53.469 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async(2249) [C1.1.1.1:2][0x10c191960] Performing external trust evaluation
+2026-12-19 17:46:53.477 A  LireProust[16904:ca79] (Security) SecKeyCopyPublicBytes
+2026-12-19 17:46:53.478 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async_external(2234) [C1.1.1.1:2][0x10c191960] Asyncing for external verify block
+2026-12-19 17:46:53.478 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Connection 1: asked to evaluate TLS Trust
+2026-12-19 17:46:53.517 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Task <114A24A2-D34B-46B1-BFDB-7956F352486A>.<1> auth completion disp=1 cred=0x0
+2026-12-19 17:46:53.545 Df LireProust[16904:ca79] [com.apple.securityd:trust] (Trust 0x103c77cc0) No pending evals, starting
+2026-12-19 17:46:53.545 A  LireProust[16904:ca79] (Security) SecTrustEvaluateIfNecessaryFastAsync
+2026-12-19 17:46:53.547 Df LireProust[16904:ca79] [com.apple.securityd:keychain] System Keychain Always Supported set via feature flag to disabled
+2026-12-19 17:46:53.547 Df LireProust[16904:ca79] [com.apple.xpc:connection] [0x10c0c61c0] activating connection: mach=true listener=false peer=false name=com.apple.trustd
+2026-12-19 17:46:53.547 Df LireProust[16904:ca79] [com.apple.xpc:connection] [0x10c0c6300] activating connection: mach=true listener=false peer=false name=com.apple.trustd
+2026-12-19 17:46:53.547 Df LireProust[16904:ca79] [com.apple.securityd:trust] (Trust 0x103c77cc0) Completed async eval kickoff
+2026-12-19 17:46:53.666 Df LireProust[16904:ca76] [com.apple.securityd:trust] (Trust 0x103c77cc0) trustd returned 4
+2026-12-19 17:46:53.722 Df LireProust[16904:ca76] [com.apple.CFNetwork:Default] System Trust Evaluation yielded status(0)
+2026-12-19 17:46:53.731 Df LireProust[16904:ca76] [com.apple.securityd:trust] (Trust 0x103c77d80) No pending evals, starting
+2026-12-19 17:46:53.731 A  LireProust[16904:ca76] (Security) SecTrustEvaluateIfNecessaryFastAsync
+2026-12-19 17:46:53.739 Df LireProust[16904:ca76] [com.apple.xpc:connection] [0x10c0c6440] activating connection: mach=true listener=false peer=false name=com.apple.trustd
+2026-12-19 17:46:53.745 Df LireProust[16904:ca76] [com.apple.securityd:trust] (Trust 0x103c77d80) Completed async eval kickoff
+2026-12-19 17:46:53.746 Df LireProust[16904:ca76] [com.apple.xpc:connection] [0x10c0c6300] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-19 17:46:53.838 Df LireProust[16904:ca79] [com.apple.securityd:trust] (Trust 0x103c77d80) trustd returned 4
+2026-12-19 17:46:53.838 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Connection 1: TLS Trust result 0
+2026-12-19 17:46:53.838 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_evaluate_trust_async_external_block_invoke_3(2148) [C1.1.1.1:2][0x10c191960] Returning from external verify block with result: true
+2026-12-19 17:46:53.838 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_certificate_verify_callback(2430) [C1.1.1.1:2][0x10c191960] Certificate verification result: OK
+2026-12-19 17:46:53.838 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client read_server_finished
+2026-12-19 17:46:53.840 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client send_end_of_early_data
+2026-12-19 17:46:53.840 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client send_client_encrypted_extensions
+2026-12-19 17:46:53.840 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client send_client_certificate
+2026-12-19 17:46:53.840 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client complete_second_flight
+2026-12-19 17:46:53.840 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS 1.3 client done
+2026-12-19 17:46:53.840 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS client finish_client_handshake
+2026-12-19 17:46:53.841 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2823) [C1.1.1.1:2][0x10c191960] Client handshake state: TLS client done
+2026-12-19 17:46:53.841 Df LireProust[16904:ca79] [com.apple.network:boringssl] boringssl_context_info_handler(2812) [C1.1.1.1:2][0x10c191960] Client handshake done
+2026-12-19 17:46:53.842 A  LireProust[16904:ca79] (Security) SecKeyCopyPublicBytes
+2026-12-19 17:46:53.842 Df LireProust[16904:ca79] [com.apple.network:boringssl] nw_protocol_boringssl_signal_connected(895) [C1.1.1.1:2][0x10c191960] TLS connected [server(0) version(0x0304) ciphersuite(TLS_AES_256_GCM_SHA384) group(0x001d) signature_alg(0x0804) alpn(h2) resumed(0) offered_ticket(0) in_early_data(0) early_data_accepted(0) false_started(0) ocsp_received(0) sct_received(0) connect_time(553ms) flight_time(180ms) rtt(179ms) write_stalls(0) read_stalls(2) pake(0x0000)]
+2026-12-19 17:46:53.842 Df LireProust[16904:ca79] [com.apple.network:connection] nw_flow_connected [C1.1.1.1 IPv4#92aca5e7:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (CFNetworkConnection-3546610376)
+2026-12-19 17:46:53.843 Df LireProust[16904:ca79] [com.apple.network:connection] [C1.1.1.1 IPv4#92aca5e7:443 ready socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.895s
+2026-12-19 17:46:53.844 Df LireProust[16904:ca79] [com.apple.network:connection] [C1.1.1 Hostname#3aab83bc:443 ready resolver (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.896s
+2026-12-19 17:46:53.844 Df LireProust[16904:ca79] [com.apple.network:connection] [C1.1 Hostname#3aab83bc:443 ready transform (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.896s
+2026-12-19 17:46:53.844 Df LireProust[16904:ca79] [com.apple.network:connection] nw_flow_connected [C1 IPv4#92aca5e7:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (endpoint_flow)
+2026-12-19 17:46:53.845 Df LireProust[16904:ca79] [com.apple.network:connection] [C1 IPv4#92aca5e7:443 ready parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_connect @0.896s
+2026-12-19 17:46:53.980 Df LireProust[16904:ca79] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state ready
+2026-12-19 17:46:53.981 Df LireProust[16904:ca79] [com.apple.xpc:connection] [0x10c0c6440] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-19 17:46:53.981 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Connection 1: connected successfully
+2026-12-19 17:46:53.982 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Connection 1: TLS handshake complete
+2026-12-19 17:46:53.982 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Connection 1: ready C(N) E(N)
+2026-12-19 17:46:53.983 Df LireProust[16904:ca79] [com.apple.network:connection] [C1] event: client:connection_reused @1.035s
+2026-12-19 17:46:53.984 Df LireProust[16904:ca79] [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is false
+2026-12-19 17:46:53.984 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Task <114A24A2-D34B-46B1-BFDB-7956F352486A>.<1> now using Connection 1
+2026-12-19 17:46:53.985 Df LireProust[16904:ca79] [com.apple.CFNetwork:Default] Task <114A24A2-D34B-46B1-BFDB-7956F352486A>.<1> sent request, body N 0
+2026-12-19 17:46:53.993 A  LireProust[16904:ca76] (Security) SecKeyCopyPublicBytes
+2026-12-19 17:46:53.993 A  LireProust[16904:ca76] (Security) SecKeyCopyPublicBytes
+2026-12-19 17:46:54.091 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.118 E  LireProust[16904:ca6a] (libCoreFSCache.dylib) fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-19 17:46:54.118 Df LireProust[16904:ca6a] (libCoreFSCache.dylib) Invalidating cache
+2026-12-19 17:46:54.118 A  LireProust[16904:ca74] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.140 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.155 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.163 A  LireProust[16904:ca74] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.174 A  LireProust[16904:ca74] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.177 A  LireProust[16904:ca74] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.189 Df LireProust[16904:ca74] [com.apple.CFNetwork:Default] Task <114A24A2-D34B-46B1-BFDB-7956F352486A>.<1> received response, status 404 content U
+2026-12-19 17:46:54.189 Df LireProust[16904:ca74] [com.apple.CFNetwork:Default] Task <114A24A2-D34B-46B1-BFDB-7956F352486A>.<1> done using Connection 1
+2026-12-19 17:46:54.189 Df LireProust[16904:ca74] [com.apple.network:connection] [C1] event: client:connection_idle @1.241s
+2026-12-19 17:46:54.189 A  LireProust[16904:ca79] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.203 Df LireProust[16904:ca74] [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is true
+2026-12-19 17:46:54.216 Df LireProust[16904:ca74] [com.apple.CFNetwork:Default] Task <114A24A2-D34B-46B1-BFDB-7956F352486A>.<1> response ended
+2026-12-19 17:46:54.216 Df LireProust[16904:ca74] [com.apple.CFNetwork:Summary] Task <114A24A2-D34B-46B1-BFDB-7956F352486A>.<1> summary for task success {transaction_duration_ms=1325, response_status=404, connection=1, protocol="h2", domain_lookup_duration_ms=16, connect_duration_ms=724, secure_connection_duration_ms=553, private_relay=false, request_start_ms=1094, request_duration_ms=0, response_start_ms=1297, response_duration_ms=28, request_bytes=123, request_throughput_kbps=1884, response_bytes=2353, response_throughput_kbps=663, cache_hit=false}
+2026-12-19 17:46:54.216 Df LireProust[16904:ca74] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-19 17:46:54.216 Df LireProust[16904:ca7d] [com.apple.CFNetwork:Default] Task <114A24A2-D34B-46B1-BFDB-7956F352486A>.<1> finished successfully
+2026-12-19 17:46:54.221 A  LireProust[16904:cab2] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-19 17:46:54.222 A  LireProust[16904:cab2] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-19 17:46:54.223 A  LireProust[16904:cab2] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-19 17:46:54.224 A  LireProust[16904:cab2] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-19 17:46:54.225 A  LireProust[16904:cab2] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-19 17:46:54.226 A  LireProust[16904:cab2] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-19 17:46:54.241 A  LireProust[16904:ca79] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.263 A  LireProust[16904:ca79] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.266 A  LireProust[16904:ca79] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.274 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.290 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.329 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.331 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.338 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.349 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.358 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.359 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.365 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.377 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.382 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.392 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.401 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.402 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.407 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.417 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.454 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.457 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.465 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.474 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.484 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.486 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.491 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.503 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.512 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.515 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.523 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.534 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.563 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.566 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.809 Df LireProust[16904:ca6a] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [DB67B2EA-00F9-4858-A416-D8EB1A8E7FDF] (reporting strategy default)>
+2026-12-19 17:46:54.809 Df LireProust[16904:ca6a] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [BF51AD86-3ECA-490B-A84A-C9AFAFCCABA6] (reporting strategy default)>
+2026-12-19 17:46:54.809 Df LireProust[16904:ca6a] [com.apple.network:activity] Set activity <nw_activity 50:1 [DB67B2EA-00F9-4858-A416-D8EB1A8E7FDF] (reporting strategy default)> as the global parent
+2026-12-19 17:46:54.819 Df LireProust[16904:ca6a] [com.apple.UIKit:EventDeferring] [0x103e70fc0] Scene target of event deferring environments did update: scene: 0x10381af30; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-19 17:46:54.819 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10381af30; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Afr.lireproust.app-default
+2026-12-19 17:46:54.819 Df LireProust[16904:ca6a] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-19 17:46:54.822 Df LireProust[16904:ca6a] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-19 17:46:54.833 Df LireProust[16904:ca6a] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-19 17:46:54.835 Df LireProust[16904:ca6a] [com.apple.xpc:connection] [0x10c0c4280] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-19 17:46:54.837 Df LireProust[16904:ca6a] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:fr.lireproust.app-default  persistentID: A9F61BF5-3F53-4793-93D7-AE3D42E2970E
+2026-12-19 17:46:54.838 Df LireProust[16904:ca6a] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10381af30> (A9F61BF5-3F53-4793-93D7-AE3D42E2970E)
+2026-12-19 17:46:54.842 A  LireProust[16904:ca76] (RunningBoardServices) didChangeInheritances
+2026-12-19 17:46:54.862 A  LireProust[16904:ca76] (RunningBoardServices) didChangeInheritances
+2026-12-19 17:46:54.871 Df LireProust[16904:ca6a] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10381af30> (A9F61BF5-3F53-4793-93D7-AE3D42E2970E)
+2026-12-19 17:46:54.873 Df LireProust[16904:ca6a] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:fr.lireproust.app-default  persistentID: A9F61BF5-3F53-4793-93D7-AE3D42E2970E
+2026-12-19 17:46:54.873 Df LireProust[16904:ca6a] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-19 17:46:54.873 Df LireProust[16904:ca6a] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-19 17:46:54.874 Df LireProust[16904:ca6a] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-19 17:46:54.878 Df LireProust[16904:ca6a] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-19 17:46:54.878 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-19 17:46:54.878 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <LPSandroidx.compose.ui.window.OverlayInputView9: 0x103e28000; baseClass = UIScrollView; frame = (0 0; 402 874); > force:Y
+2026-12-19 17:46:54.878 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _reloadInputViewsForKeyWindowSceneResponder: 1 force: 1, fromBecomeFirstResponder: 0 (automaticKeyboard: 1, reloadIdentifier: 211A72EC-FEC0-427C-8852-7A8067721154)
+2026-12-19 17:46:54.879 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder: <LPSandroidx.compose.ui.window.OverlayInputView9: 0x103e28000; baseClass = UIScrollView; frame = (0 0; 402 874); >, automaticKeyboard: 1, force: 1
+2026-12-19 17:46:54.879 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found custom inputView: <(null): 0x0>, customInputViewController: <(null): 0x0>
+2026-12-19 17:46:54.879 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found inputAccessoryView: <(null): 0x0>
+2026-12-19 17:46:54.879 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, responderRequiresKeyboard 0 (automaticKeyboardEnabled: 1, activeInstance: <(null): 0x0>, self.isOnScreen: 0, requiresKBWhenFirstResponder: 0)
+2026-12-19 17:46:54.879 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, useKeyboard 0 (allowsSystemInputView: 1, !inputView <(null): 0x0>, responderRequiresKeyboard 0)
+2026-12-19 17:46:54.879 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, configuring _responderWithoutAutomaticAppearanceEnabled: <(null): 0x0> (_automaticAppearEnabled: 1)
+2026-12-19 17:46:54.879 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, needsIVPlaceholder: 0, needsIAVPlaceholder: 0, needsInputSetWithPlaceholder: 0
+2026-12-19 17:46:54.880 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder returning: <<UIInputViewSet: 0x103f4b000>; (empty)>
+2026-12-19 17:46:54.881 Df LireProust[16904:ca6a] [com.apple.UIKit:UIPeripheralHost] endPlacementForInputViewSet: <<UIInputViewSet: 0x103f4b000>; (empty)> windowScene: <UIWindowScene: 0x10381af30; role: UIWindowSceneSessionRoleApplication; persistentIdentifier: A9F61BF5-3F53-4793-93D7-AE3D42E2970E; activationState: UISceneActivationStateForegroundActive>
+2026-12-19 17:46:54.882 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardSceneDelegate] [Interface Orientation] was:Interface Unknown now:UIInterfaceOrientationPortrait reason:Using key window scene
+2026-12-19 17:46:54.887 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-19 17:46:54.887 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardArbiterClientLog] -[_UIRemoteKeyboards prepareToMoveKeyboard:withIAV:isIAVRelevant:showing:notifyRemote:forScene:] position: {{0, 0}, {0, 0}} visible: 0; notifyRemote: 0; isMinimized: NO
+2026-12-19 17:46:54.888 Df LireProust[16904:ca6a] [com.apple.UIKit:KeyboardVisualMode] Show keyboard with visual mode windowed (0)
+2026-12-19 17:46:54.955 A  LireProust[16904:ca74] (Metal) Metal Compiling Shader
+2026-12-19 17:46:54.966 Df LireProust[16904:ca6a] [com.apple.network:activity] <nw_activity 50:1 [DB67B2EA-00F9-4858-A416-D8EB1A8E7FDF] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 10560ms
+2026-12-19 17:46:54.966 Df LireProust[16904:ca6a] [com.apple.network:activity] <nw_activity 50:2 [BF51AD86-3ECA-490B-A84A-C9AFAFCCABA6] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 10560ms
+2026-12-19 17:46:54.966 Df LireProust[16904:ca6a] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [DB67B2EA-00F9-4858-A416-D8EB1A8E7FDF] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-19 17:46:54.966 Df LireProust[16904:ca6a] [com.apple.network:activity] Unset the global parent activity
+2026-12-19 17:46:54.966 Df LireProust[16904:ca6a] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-19 17:46:54.981 A  LireProust[16904:ca74] (Metal) Metal Compiling Shader
+2026-12-19 17:46:55.003 A  LireProust[16904:ca76] (Metal) Metal Compiling Shader
+2026-12-19 17:46:55.006 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:47:02.257 A  LireProust[16904:ca77] (Metal) Metal Compiling Shader
+2026-12-19 17:47:02.304 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:47:02.319 A  LireProust[16904:ca77] (Metal) Metal Compiling Shader
+2026-12-19 17:47:02.329 A  LireProust[16904:ca7d] (Metal) Metal Compiling Shader
+2026-12-19 17:47:02.356 A  LireProust[16904:ca77] (Metal) Metal Compiling Shader
+2026-12-19 17:47:02.359 A  LireProust[16904:ca77] (Metal) Metal Compiling Shader
+2026-12-19 17:47:09.670 A  LireProust[16904:ca74] (RunningBoardServices) didChangeInheritances
+2026-12-19 17:47:18.412 Df LireProust[16904:ca6a] [com.apple.KeyboardArbiter:Client] RX sceneBecameFocused:(null)
