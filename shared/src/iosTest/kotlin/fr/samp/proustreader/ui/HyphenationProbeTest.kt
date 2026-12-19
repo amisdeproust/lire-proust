@@ -11,8 +11,6 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.graphics.asComposeCanvas
-import androidx.compose.ui.text.drawText
 import kotlin.test.Test
 
 /**
@@ -82,18 +80,6 @@ class HyphenationProbeTest {
             val visibles = doc.text.text.count { it == VISIBLE_HYPHEN }
             val layout = measurer.measure(doc.text, styled, constraints = Constraints(maxWidth = 150))
             val ends = (0 until layout.lineCount).joinToString { "${layout.getLineEnd(it, visibleEnd = false)}" }
-            if (label == "auto") {
-                val surface = org.jetbrains.skia.Surface.makeRasterN32Premul(170, layout.size.height + 10)
-                surface.canvas.clear(org.jetbrains.skia.Color.WHITE)
-                androidx.compose.ui.graphics.drawscope.CanvasDrawScope().draw(
-                    androidx.compose.ui.unit.Density(1f), LayoutDirection.Ltr,
-                    surface.canvas.asComposeCanvas(),
-                    androidx.compose.ui.geometry.Size(170f, layout.size.height + 10f),
-                ) { drawText(layout) }
-                val png = surface.makeImageSnapshot().encodeToData()!!.bytes
-                @OptIn(kotlin.io.encoding.ExperimentalEncodingApi::class)
-                println("SONDE CÉSURE [image] " + kotlin.io.encoding.Base64.encode(png))
-            }
             println("SONDE CÉSURE [style $label] visibles=$visibles fins=$ends tirets=${soft.indices.filter { soft[it] == '\u00AD' }}")
         }
     }

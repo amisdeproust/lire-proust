@@ -63,6 +63,15 @@ décision de principe.
   de fin de ligne par « - » marche dans la sonde, mais pas encore dans l'app : enquête arrêtée
   le 16/12 à 3 h 20 UTC, GitHub refusant tout nouveau lancement (« spending limit » du compte).
   Les commits a74648d à 1f07438 n'ont pas eu de passage Android complet.
+- **Trait d'union visible (19/12/2026)** : réglé. Skia coupe au tiret conditionnel comme s'il
+  n'avait aucune largeur et ne dessine rien. Après mise en page, chaque tiret qui finit une ligne
+  devient un « - » à chasse annulée (interlettrage -0,3 em), qui déborde dans la marge (trait
+  d'union suspendu) ; le pager est élargi d'autant pour ne pas le rogner. Les décalages ne changent
+  pas (même longueur de texte). Vérifié sur simulateur iPhone (exécution 50517789401).
+- **Dépôt public (17/12/2026)** : le travail continue dans `amisdeproust/lire-proust` (public,
+  sans l'historique du dépôt privé). Le flux « Relance iOS » relance l'essai iOS quand aucun Mac
+  Apple Silicon n'est attribué, ou quand seule l'ouverture dans le simulateur a échoué (plafond :
+  60 essais par commit).
 - **File des Mac GitHub** : les Mac Apple Silicon (`macos-26`) ont été saturés les 14 et
   15/12 (« job not acquired »). En attendant, le flux iOS se lance à la demande avec
   `mac=macos-26-intel` (compilation seule : Compose Multiplatform 1.12 ne publie plus de
