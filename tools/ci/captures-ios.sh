@@ -35,7 +35,7 @@ for family in iPhone iPad; do
   # Le simulateur juste démarré refuse parfois l'ouverture (« denied by service delegate ») :
   # on réessaie quelques fois.
   for essai in 1 2 3 4; do
-    if xcrun simctl launch --stderr="$out/$slug-stderr.txt" "$udid" fr.lireproust.app; then break; fi
+    if xcrun simctl launch "$udid" fr.lireproust.app; then break; fi
     [ "$essai" = 4 ] && exit 1
     sleep 20
   done
