@@ -72,5 +72,15 @@ class HyphenationProbeTest {
             paginated.text.text.substring(it.startOffset, it.endOffset).replace('\u00AD', '~').replace('\n', ' ')
         }
         println("SONDE CÉSURE [pages] ${paginated.pages.size} : $pages")
+        for ((label, h) in listOf("auto" to Hyphens.Auto, "aucune" to Hyphens.None)) {
+            val styled = style.copy(hyphens = h, textIndent = androidx.compose.ui.text.style.TextIndent(firstLine = 20.sp))
+            val doc = paginateDocument(
+                AnnotatedString(soft + "\n\n" + soft), measurer, styled, maxWidthPx = 150, maxHeightPx = 400, visibleHyphens = true,
+            )
+            val visibles = doc.text.text.count { it == VISIBLE_HYPHEN }
+            val layout = measurer.measure(doc.text, styled, constraints = Constraints(maxWidth = 150))
+            val ends = (0 until layout.lineCount).joinToString { "${layout.getLineEnd(it, visibleEnd = false)}" }
+            println("SONDE CÉSURE [style $label] visibles=$visibles fins=$ends tirets=${soft.indices.filter { soft[it] == '\u00AD' }}")
+        }
     }
 }
