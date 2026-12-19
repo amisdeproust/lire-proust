@@ -39,14 +39,20 @@ jobs:
           fi
           essais=$(jq '.total_count' <<<"$runs")
           if [ "$essais" -ge 60 ]; then echo "::warning::60 essais pour $sha : relance arrêtée."; exit 0; fi
-          # Un essai qui a vraiment tourné sur un Mac Apple Silicon (étapes > 0) arrête les relances.
+          # Arrêt si un essai a réussi sur un Mac Apple Silicon, ou si le dernier a échoué pour une
+          # vraie raison (compilation, tests). On relance si aucun Mac n'a pris le travail, ou si
+          # seule l'ouverture dans le simulateur a échoué (incident fréquent du simulateur).
+          dernier=""
           for id in $(jq -r '.workflow_runs[].id' <<<"$runs"); do
-            info=$(gh api "$R/actions/runs/$id/jobs" --jq '.jobs[0] | "\(.labels[0]) \(.steps | length)"')
-            case "$info" in
-              "macos-26-intel "*) ;;
-              *" 0") ;;
-              *) echo "Essai $id a tourné ($info) : pas de relance."; exit 0 ;;
-            esac
+            info=$(gh api "$R/actions/runs/$id/jobs" --jq '.jobs[0] | "\(.labels[0])|\(.conclusion)|\(.steps | length)|\([.steps[] | select(.conclusion == "failure") | .name][0] // "")"')
+            IFS='|' read -r label conclusion etapes echec <<<"$info"
+            [ "$label" = "macos-26-intel" ] && continue
+            if [ "$conclusion" = "success" ]; then echo "Essai $id réussi : pas de relance."; exit 0; fi
+            [ -z "$dernier" ] && dernier="$etapes|$echec"
           done
+          IFS='|' read -r etapes echec <<<"$dernier"
+          if [ -n "$etapes" ] && [ "$etapes" != "0" ] && [[ "$echec" != "Application pour le simulateur"* ]]; then
+            echo "Dernier essai en échec à l'étape « $echec » : pas de relance."; exit 0
+          fi
           gh api -X POST "$R/actions/workflows/ios.yml/dispatches" -f ref="$BRANCHE" -f "inputs[mac]=macos-26"
           echo "Relance n° $essais pour $sha."
