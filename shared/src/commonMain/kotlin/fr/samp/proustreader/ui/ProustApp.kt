@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -2025,11 +2026,15 @@ private fun PaginatedReader(
                     }
                 }
 
+                // iOS : le pager rogne ce qui dépasse sa largeur ; on l'élargit à droite de la place
+                // du trait d'union suspendu, sans changer la largeur du texte.
+                val hyphenHang = if (softHyphenation) with(density) { (settings.fontSizeSp * 0.6f).sp.toDp() } else 0.dp
                 Column(
                     modifier = Modifier
                         .align(Alignment.Center)
+                        .offset(x = hyphenHang / 2)
                         .fillMaxHeight()
-                        .width(textColumnWidth)
+                        .width(textColumnWidth + hyphenHang)
                         .padding(
                             top = READING_VERTICAL_MARGIN,
                             bottom = READING_VERTICAL_MARGIN,
@@ -2064,6 +2069,7 @@ private fun PaginatedReader(
                             overflow = if (softHyphenation) TextOverflow.Visible else TextOverflow.Clip,
                             modifier = Modifier
                                 .fillMaxSize()
+                                .padding(end = hyphenHang)
                                 .padding(vertical = READER_TEXT_VERTICAL_PADDING)
                                 .semantics {
                                     this[SemanticsProperties.Text] = listOf(pageData.text)
