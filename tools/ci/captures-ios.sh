@@ -32,7 +32,13 @@ for family in iPhone iPad; do
   xcrun simctl bootstatus "$udid" -b
   xcrun simctl install "$udid" "$app"
   slug=$(echo "$family" | tr '[:upper:]' '[:lower:]')
-  xcrun simctl launch --stderr="$out/$slug-stderr.txt" "$udid" fr.lireproust.app
+  # Le simulateur juste démarré refuse parfois l'ouverture (« denied by service delegate ») :
+  # on réessaie quelques fois.
+  for essai in 1 2 3 4; do
+    if xcrun simctl launch --stderr="$out/$slug-stderr.txt" "$udid" fr.lireproust.app; then break; fi
+    [ "$essai" = 4 ] && exit 1
+    sleep 20
+  done
   # Ouverture de la base et première pagination.
   sleep 20
   slug=$(echo "$family" | tr '[:upper:]' '[:lower:]')
