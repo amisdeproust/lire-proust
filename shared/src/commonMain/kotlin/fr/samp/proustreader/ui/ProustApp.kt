@@ -1831,6 +1831,8 @@ private fun PassageText(
         Text(
             text = shown,
             style = bodyStyle,
+            // Le trait d'union suspendu dépasse la colonne de texte : il ne doit pas être coupé.
+            overflow = TextOverflow.Visible,
             onTextLayout = { layout ->
                 onBodyLayout(PassageLayout(layout, hyphenated))
                 val width = layout.layoutInput.constraints.maxWidth
@@ -2058,7 +2060,8 @@ private fun PaginatedReader(
                             ),
                             style = style,
                             maxLines = pageData.lineCount,
-                            overflow = TextOverflow.Clip,
+                            // Le trait d'union suspendu (iOS) dépasse la colonne de texte : il serait coupé.
+                            overflow = if (softHyphenation) TextOverflow.Visible else TextOverflow.Clip,
                             modifier = Modifier
                                 .fillMaxSize()
                                 .padding(vertical = READER_TEXT_VERTICAL_PADDING)
