@@ -31,7 +31,8 @@ for family in iPhone iPad; do
   xcrun simctl boot "$udid" || true
   xcrun simctl bootstatus "$udid" -b
   xcrun simctl install "$udid" "$app"
-  xcrun simctl launch "$udid" fr.lireproust.app
+  slug=$(echo "$family" | tr '[:upper:]' '[:lower:]')
+  xcrun simctl launch --stderr="$out/$slug-stderr.txt" "$udid" fr.lireproust.app
   # Ouverture de la base et première pagination.
   sleep 20
   slug=$(echo "$family" | tr '[:upper:]' '[:lower:]')
@@ -41,6 +42,12 @@ for family in iPhone iPad; do
   services=$(xcrun simctl spawn "$udid" launchctl list || true)
   if ! grep -q "fr.lireproust.app" <<<"$services"; then
     echo "L'application s'est arrêtée sur $name : voir $out/$slug-journal.txt" >&2
+    # Rapport de plantage (Kotlin/Native écrit l'exception sur la sortie d'erreur, iOS le rapport .ips).
+    rapport=$(ls -t "$HOME"/Library/Logs/DiagnosticReports/LireProust*.ips 2>/dev/null | head -1 || true)
+    if [ -n "$rapport" ]; then
+      { echo "=== $rapport"; head -c 60000 "$rapport"; } > "$out/$slug-plantage.txt"
+      grep -E '"(type|signal|subtype)"|Kotlin|kfun:' "$rapport" | head -40 >&2 || true
+    fi
     exit 1
   fi
   xcrun simctl shutdown "$udid" || true
