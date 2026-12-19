@@ -4,6 +4,8 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
@@ -116,15 +118,13 @@ class GuideTesteurCapturesTest {
     @Test
     fun reglagesTailleNormale() {
         composeRule.onNodeWithTag("typography_open").performClick()
-        composeRule.waitUntil(timeoutMillis = 10_000) {
-            composeRule.onAllNodesWithTag("font_size").fetchSemanticsNodes().isNotEmpty() ||
-                composeRule.onAllNodesWithTag("line_height").fetchSemanticsNodes().isNotEmpty()
+        composeRule.waitUntil(timeoutMillis = 15_000) {
+            composeRule.onAllNodesWithText("Corps").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.waitForIdle()
         capture("guide-11-reglages-haut")
-        runCatching {
-            composeRule.onAllNodes(hasTestTag("paragraph_spacing"))[0].performScrollToNode(hasTestTag("paragraph_spacing"))
-        }
+        runCatching { composeRule.onAllNodesWithText("Marges")[0].performScrollTo() }
+        runCatching { composeRule.onAllNodesWithText("Césures françaises")[0].performScrollTo() }
         composeRule.waitForIdle()
         capture("guide-12-reglages-bas")
     }
