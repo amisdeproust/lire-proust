@@ -1884,8 +1884,7 @@ private fun readerTextStyle(settings: TypographySettings): TextStyle = MaterialT
     textAlign = if (settings.justified) TextAlign.Justify else TextAlign.Start,
     textIndent = TextIndent(firstLine = (settings.fontSizeSp * settings.firstLineIndentEm).sp),
     lineBreak = LineBreak.Paragraph,
-    // iOS : la césure vient des tirets conditionnels insérés par l'app (Hyphens.Auto y est sans effet).
-    hyphens = if (settings.hyphenation && TEXT_ENGINE_HYPHENATES) Hyphens.Auto else Hyphens.None,
+    hyphens = if (settings.hyphenation) Hyphens.Auto else Hyphens.None,
     localeList = LocaleList(Locale("fr-FR")),
     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.94f),
 )
@@ -1957,16 +1956,6 @@ private fun PaginatedReader(
             )
         }
         val measuredPages = paginated.pages
-        val platformForLog = LocalLireProustPlatform.current
-        LaunchedEffect(paginated) {
-            if (softHyphenation) {
-                val shown = paginated.text.text.indices.count {
-                    paginated.text.text[it] == VISIBLE_HYPHEN && document.text.text[it] == SOFT_HYPHEN
-                }
-                val soft = document.text.text.count { it == SOFT_HYPHEN }
-                platformForLog.log(LogLevel.Warning, "Cesure", "tirets=$soft visibles=$shown pages=${measuredPages.size} largeur=$widthPx", null)
-            }
-        }
         val windowReachesVolumeEnd = (passages.lastOrNull()?.ordinal ?: -1) + 1 >= volumeBlockCount
         // La dernière page d'une fenêtre s'arrête là où s'arrête le texte chargé, pas là où la
         // page est pleine : elle n'est pas montrée. La page suivante est calculée dans une
