@@ -77,6 +77,13 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.unit.Velocity
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.foundation.text.KeyboardActions
@@ -1969,8 +1976,13 @@ private fun PaginatedReader(
                 readerPositionForPage(document, hidden, windowCharacterOffset = 0, volumeCharacterCount = 1).anchor
             }
         }
-        val initialPage = remember(pages, document.focusOffset) {
-            findPageIndexForOffset(pages, document.focusOffset)
+        val initialPage = remember(pages, document.focusOffset, document.focusAtPassageEnd) {
+            if (document.focusAtPassageEnd) {
+                // Retour depuis la fenêtre suivante : la page qui finit avec le passage.
+                pages.indexOfLast { it.endOffset <= document.focusOffset }.coerceAtLeast(0)
+            } else {
+                findPageIndexForOffset(pages, document.focusOffset)
+            }
         }
 
         if (pages.isEmpty()) {
@@ -1991,7 +2003,7 @@ private fun PaginatedReader(
                         scope.launch { pagerState.animateScrollToPage(currentPage + 1) }
                     } else if (direction < 0) {
                         val previousOrdinal = (passages.firstOrNull()?.ordinal ?: 0) - 1
-                        if (previousOrdinal >= 0) onWindowRequested(previousOrdinal, Int.MAX_VALUE)
+                        if (previousOrdinal >= 0) onWindowRequested(previousOrdinal, PASSAGE_END_OFFSET)
                     } else if (continuation != null) {
                         onWindowRequested(continuation.ordinal, continuation.characterOffset)
                     } else {
@@ -2025,21 +2037,54 @@ private fun PaginatedReader(
                     }
                 }
 
+                // Glissement au-delà de la première ou de la dernière page de la fenêtre chargée :
+                // le pager ne peut plus défiler, le geste tourne la page comme les flèches, qui
+                // chargent la fenêtre voisine (sans cela, le glissement semblait cesser de marcher).
+                val edgeSwipeThresholdPx = with(density) { EDGE_SWIPE_THRESHOLD.toPx() }
+                val latestTurnPage by rememberUpdatedState<(Int) -> Unit>({ direction -> turnPage(direction) })
+                val edgeSwipe = remember(pagerState, edgeSwipeThresholdPx) {
+                    object : NestedScrollConnection {
+                        var pending = 0f
+                        var fired = false
+
+                        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+                            if (source != NestedScrollSource.UserInput || fired) return Offset.Zero
+                            pending += available.x
+                            if (pending <= -edgeSwipeThresholdPx) {
+                                fired = true
+                                latestTurnPage(1)
+                            } else if (pending >= edgeSwipeThresholdPx) {
+                                fired = true
+                                latestTurnPage(-1)
+                            }
+                            return Offset.Zero
+                        }
+
+                        override suspend fun onPreFling(available: Velocity): Velocity {
+                            pending = 0f
+                            fired = false
+                            return Velocity.Zero
+                        }
+                    }
+                }
+
                 Column(
                     modifier = Modifier
-                        .align(Alignment.Center)
-                        .fillMaxHeight()
-                        .width(textColumnWidth)
+                        .fillMaxSize()
                         .padding(
                             top = READING_VERTICAL_MARGIN,
                             bottom = READING_VERTICAL_MARGIN,
                         ),
                 ) {
+                    // Le pager occupe toute la largeur de l'écran : les zones de toucher latérales
+                    // comprennent les marges, et deux pages voisines restent séparées par les marges
+                    // pendant qu'on tourne la page (leurs lignes ne se touchent plus).
                     HorizontalPager(
                         state = pagerState,
                         modifier = Modifier
                             .fillMaxWidth()
                             .weight(1f)
+                            .nestedScroll(edgeSwipe)
                             .pointerInput(pages, currentPage) {
                                 detectTapGestures { position ->
                                     when {
@@ -2051,24 +2096,31 @@ private fun PaginatedReader(
                             }
                             .testTag("reader_paginated"),
                         beyondViewportPageCount = 1,
+                        // Pas d'étirement en bout de fenêtre : il déformait la page et la laissait
+                        // paraître arrêtée à mi-course.
+                        overscrollEffect = null,
                     ) { page ->
                         val pageData = pages[page]
-                        Text(
-                            text = paginated.text.subSequence(
-                                pageData.startOffset,
-                                paginated.text.length,
-                            ),
-                            style = style,
-                            maxLines = pageData.lineCount,
-                            overflow = TextOverflow.Clip,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(vertical = READER_TEXT_VERTICAL_PADDING)
-                                .semantics {
-                                    this[SemanticsProperties.Text] = listOf(pageData.text)
-                                }
-                                .testTag("page_text"),
-                        )
+                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                            Text(
+                                text = paginated.text.subSequence(
+                                    pageData.startOffset,
+                                    paginated.text.length,
+                                ),
+                                style = style,
+                                maxLines = pageData.lineCount,
+                                overflow = TextOverflow.Clip,
+                                modifier = Modifier
+                                    .width(textColumnWidth)
+                                    .fillMaxHeight()
+                                    .clipToBounds()
+                                    .padding(vertical = READER_TEXT_VERTICAL_PADDING)
+                                    .semantics {
+                                        this[SemanticsProperties.Text] = listOf(pageData.text)
+                                    }
+                                    .testTag("page_text"),
+                            )
+                        }
                     }
                 }
             }
@@ -2348,6 +2400,9 @@ private const val CHROME_AUTO_HIDE_MILLIS = 7_000L
 private val MAX_READING_COLUMN_WIDTH = 720.dp
 private val READING_VERTICAL_MARGIN = 12.dp
 private val READER_TEXT_VERTICAL_PADDING = 4.dp
+
+/** Distance de glissement, au bout de la fenêtre chargée, qui tourne la page. */
+private val EDGE_SWIPE_THRESHOLD = 48.dp
 
 fun volumeProgressLabel(progress: Float): String {
     val percent = progress.coerceIn(0f, 1f) * 100f
