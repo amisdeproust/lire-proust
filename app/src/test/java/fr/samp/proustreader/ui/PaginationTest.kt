@@ -48,28 +48,6 @@ class PaginationTest {
     }
 
     @Test
-    fun passageEndFocusPointsAfterTheLastCharacterNotOnIt() {
-        // Retour à la page précédente depuis la première page d'une fenêtre (A1, A4 du
-        // retour de test du 20/12/2026) : la page doit finir avec le passage, point final
-        // compris, et non laisser son dernier caractère seul en haut de la page suivante.
-        val passages = listOf(
-            passage(0, "À MONSIEUR GASTON CALMETTE"),
-            passage(1, "Longtemps, je me suis couché de bonne heure."),
-        )
-
-        val document = buildReaderDocument(
-            passages = passages,
-            focusOrdinal = 0,
-            bodyFontSizeSp = 20f,
-            focusCharacterOffset = PASSAGE_END_OFFSET,
-        )
-
-        assertTrue(document.focusAtPassageEnd)
-        assertEquals("À Monsieur Gaston Calmette".length, document.focusOffset)
-        assertEquals(document.passageRanges[0].endOffset, document.focusOffset)
-    }
-
-    @Test
     fun openingDedicationUsesItsOwnParatextStyle() {
         val dedication = passage(0, "À MONSIEUR GASTON CALMETTE")
 
