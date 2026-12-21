@@ -26,7 +26,17 @@ data class ReaderDocument(
     val text: AnnotatedString,
     val focusOffset: Int,
     val passageRanges: List<PassageRange>,
+    /** L'ancrage est la fin du passage visé ([PASSAGE_END_OFFSET]) : on montre la page qui la précède. */
+    val focusAtPassageEnd: Boolean = false,
 )
+
+/**
+ * Décalage qui désigne la fin d'un passage : la lecture reprend à la page qui finit avec lui
+ * (page précédente demandée depuis la première page d'une fenêtre). Ramené autrefois au dernier
+ * caractère, il coupait la page avant ce caractère : la dédicace « À Monsieur Gaston Calmette »
+ * réduite à « e », ou un point final seul en haut de page.
+ */
+const val PASSAGE_END_OFFSET: Int = Int.MAX_VALUE
 
 data class ReaderPosition(
     val anchor: fr.samp.proustreader.data.TextAnchor,
@@ -66,6 +76,7 @@ fun buildReaderDocument(
     val passageRanges = mutableListOf<PassageRange>()
     var characterOffsetInWindow = 0
     var focusOffset = 0
+    var focusAtPassageEnd = false
     passages.forEachIndexed { index, passage ->
         if (index > 0) text.append("\n\n")
         val isDedication = passage.isDedication()
@@ -83,9 +94,14 @@ fun buildReaderDocument(
         fun displayOffset(logical: Int): Int = hyphenation?.displayOffset(logical) ?: logical
         if (passage.ordinal == focusOrdinal) {
             val logicalLength = hyphenation?.original?.length ?: displayText.length
-            focusOffset = text.length + displayOffset(
-                focusCharacterOffset.coerceIn(0, (logicalLength - 1).coerceAtLeast(0)),
-            )
+            if (focusCharacterOffset == PASSAGE_END_OFFSET) {
+                focusAtPassageEnd = true
+                focusOffset = text.length + displayText.length
+            } else {
+                focusOffset = text.length + displayOffset(
+                    focusCharacterOffset.coerceIn(0, (logicalLength - 1).coerceAtLeast(0)),
+                )
+            }
         }
         val passageStart = text.length
         text.append(displayText)
@@ -146,7 +162,7 @@ fun buildReaderDocument(
             )
         }
     }
-    return ReaderDocument(text.toAnnotatedString(), focusOffset, passageRanges)
+    return ReaderDocument(text.toAnnotatedString(), focusOffset, passageRanges, focusAtPassageEnd)
 }
 
 fun Passage.isDisplayHeading(): Boolean {
@@ -383,9 +399,8 @@ fun paginateDocument(
             )
         }
         offset = pageEnd
-        if (offset != forcedBreak) {
-            while (offset < text.length && text[offset].isWhitespace()) offset++
-        }
+        // Une page ne commence jamais par un blanc, même coupée à [forcedBreak] (fin de passage).
+        while (offset < text.length && text[offset].isWhitespace()) offset++
     }
     return PaginatedDocument(text, pages)
 }
