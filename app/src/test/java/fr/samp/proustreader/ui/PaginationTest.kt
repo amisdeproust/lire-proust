@@ -70,6 +70,21 @@ class PaginationTest {
     }
 
     @Test
+    fun aPageStartingInsideAParagraphHasNoFirstLineIndent() {
+        val text = AnnotatedString("Longtemps, je me suis couché de bonne heure.\n\nParfois, à peine ma bougie éteinte.")
+        val inside = pageText(text, text.text.indexOf("je me"), text.length)
+        assertEquals(
+            androidx.compose.ui.text.style.TextIndent.None,
+            inside.paragraphStyles.single().item.textIndent,
+        )
+        assertEquals(0, inside.paragraphStyles.single().start)
+        assertEquals(inside.text.indexOf('\n'), inside.paragraphStyles.single().end)
+        // Au début d'un paragraphe, le retrait du style de lecture s'applique normalement.
+        assertTrue(pageText(text, 0, text.length).paragraphStyles.isEmpty())
+        assertTrue(pageText(text, text.text.indexOf("Parfois"), text.length).paragraphStyles.isEmpty())
+    }
+
+    @Test
     fun openingDedicationUsesItsOwnParatextStyle() {
         val dedication = passage(0, "À MONSIEUR GASTON CALMETTE")
 

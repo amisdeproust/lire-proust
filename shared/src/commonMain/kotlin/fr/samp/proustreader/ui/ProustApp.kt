@@ -1509,10 +1509,15 @@ fun filterNavigationEntries(entries: List<TableOfContentsEntry>, query: String):
     val wanted = foldForFilter(query)
     if (wanted.isBlank()) return entries
     val number = wanted.toIntOrNull()
-    return entries.filter { entry ->
-        val sectionNumber = Regex("^section (\\d+)").find(foldForFilter(entry.title))?.groupValues?.get(1)?.toIntOrNull()
-        (number != null && sectionNumber == number) || foldForFilter(entry.title).contains(wanted)
+    fun sectionNumber(entry: TableOfContentsEntry): Int? =
+        Regex("^section (\\d+)").find(foldForFilter(entry.title))?.groupValues?.get(1)?.toIntOrNull()
+    // Un numéro tapé seul (« 87 ») désigne la section 087 : les titres et premiers mots qui
+    // contiennent « 87 » ne s'y ajoutent pas. Ils ne servent que si aucune section ne porte ce numéro.
+    if (number != null) {
+        val byNumber = entries.filter { sectionNumber(it) == number }
+        if (byNumber.isNotEmpty()) return byNumber
     }
+    return entries.filter { entry -> foldForFilter(entry.title).contains(wanted) }
 }
 
 fun foldForFilter(value: String): String =
@@ -2103,7 +2108,8 @@ private fun PaginatedReader(
                         val pageData = pages[page]
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                             Text(
-                                text = paginated.text.subSequence(
+                                text = pageText(
+                                    paginated.text,
                                     pageData.startOffset,
                                     paginated.text.length,
                                 ),

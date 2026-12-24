@@ -67,4 +67,21 @@ class SearchQueryTest {
         assertEquals("Petites Madeleines", text.substring(phrase.first, phrase.last + 1))
         assertNull(SearchQuery.matchRange(text, "Swann", exactPhrase = false))
     }
+
+    @Test
+    fun highlightsIgnoreAccentsAndCase() {
+        // Retour de test du 21/12/2026 : « eglise » trouvait le passage sans y surligner « église ».
+        val text = "Combray, de loin, ce n'était qu'une église résumant la ville. L’Église !"
+        val ranges = SearchQuery.highlightRanges(text, "eglise", exactPhrase = false)
+        assertEquals(listOf("église", "Église"), ranges.map { text.substring(it.first, it.last + 1) })
+    }
+
+    @Test
+    fun exactPhraseHighlightsTheWholePhraseOnly() {
+        // « je me » ne doit surligner ni « je » ni « me » isolés, ni « je mets ».
+        val text = "Longtemps, je me suis couché. Je mets, me dit-il, je le crois. Je me tais."
+        val ranges = SearchQuery.highlightRanges(text, "je me", exactPhrase = true)
+        assertEquals(listOf("je me", "Je me"), ranges.map { text.substring(it.first, it.last + 1) })
+        assertNull(SearchQuery.matchRange("Et je, me dit-il, viendrai.", "je me", exactPhrase = true))
+    }
 }

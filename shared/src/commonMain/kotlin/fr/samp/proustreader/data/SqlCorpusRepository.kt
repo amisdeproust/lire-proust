@@ -346,6 +346,9 @@ open class SqlCorpusRepository(private val database: SqlDatabase) : CorpusAccess
                 while (cursor.moveToNext()) {
                     val passage = cursor.toPassage()
                     val match = SearchQuery.matchRange(passage.text, rawQuery, exactPhrase)
+                    // FTS ne voit pas la ponctuation : « je me » y trouve aussi « je, me ».
+                    // En expression exacte, seuls les passages qui la contiennent telle quelle restent.
+                    if (exactPhrase && match == null) continue
                     add(
                         SearchResult(
                             passage = passage,
