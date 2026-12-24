@@ -61,6 +61,42 @@ object SearchQuery {
     }
 
     /**
+     * Toutes les occurrences à surligner dans [text] (début inclus, fin exclue), triées, avec le
+     * même repli que [matchRange] (casse, accents, apostrophes) : « eglise » surligne « église ».
+     * En expression exacte, seule l'expression entière est surlignée, jamais ses mots isolés ;
+     * en recherche par mots, chaque mot (deux caractères au moins) l'est jusqu'à la fin du mot
+     * trouvé, de préférence en début de mot.
+     */
+    fun highlightRanges(text: String, rawQuery: String, exactPhrase: Boolean): List<IntRange> {
+        val foldedText = fold(text)
+        val needles = if (exactPhrase) {
+            listOf(fold(rawQuery.trim().replace(WHITESPACE, " "))).filter { it.isNotEmpty() }
+        } else {
+            rawQuery.trim().split(WHITESPACE).map(::fold).filter { it.length >= 2 }.distinct()
+        }
+        val ranges = mutableListOf<IntRange>()
+        needles.forEach { needle ->
+            var index = foldedText.indexOf(needle)
+            while (index >= 0) {
+                val atWordStart = index == 0 || !foldedText[index - 1].isLetterOrDigit()
+                if (atWordStart) {
+                    var end = index + needle.length
+                    if (!exactPhrase) {
+                        while (end < text.length && text[end].isLetterOrDigit()) end += 1
+                    } else if (end < text.length && text[end].isLetterOrDigit()) {
+                        // « je me » ne surligne pas « je mets ».
+                        index = foldedText.indexOf(needle, index + 1)
+                        continue
+                    }
+                    ranges += index until end
+                }
+                index = foldedText.indexOf(needle, index + 1)
+            }
+        }
+        return ranges.sortedBy { it.first }
+    }
+
+    /**
      * Repli caractère par caractère (la longueur est conservée, donc les positions aussi) :
      * minuscules, accents retirés, apostrophes et traits d'union unifiés, espaces insécables
      * ramenées à l'espace.

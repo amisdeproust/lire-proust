@@ -43,6 +43,21 @@ class SectionNavigationTest {
         assertEquals(emptyList<TableOfContentsEntry>(), filterNavigationEntries(entries, "Guermantes"))
     }
 
+    @Test
+    fun aNumberAloneOnlyFindsTheSectionWithThatNumber() {
+        // Retour de test du 21/12/2026 : « 87 » proposait aussi les sections de 1 870 ou 2 187 mots.
+        val entries = listOf(
+            entry(sectionTitle("012", 2187, "Il y avait déjà bien des années"), level = 3),
+            entry(sectionTitle("087", 1500, "Mais quand je fus de retour"), level = 3),
+            entry(sectionTitle("140", 1870, "En 1887, dit-il"), level = 3),
+        )
+
+        assertEquals(listOf(entries[1]), filterNavigationEntries(entries, "87"))
+        assertEquals(listOf(entries[1]), filterNavigationEntries(entries, "087"))
+        // Sans section de ce numéro, le filtre cherche le nombre dans les titres et premiers mots.
+        assertEquals(listOf(entries[2]), filterNavigationEntries(entries, "1887"))
+    }
+
     private fun entry(title: String, level: Int) = TableOfContentsEntry(
         volumeId = "swann",
         ordinal = title.length,

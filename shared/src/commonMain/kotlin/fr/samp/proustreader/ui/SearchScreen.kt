@@ -220,6 +220,7 @@ fun SearchScreen(
                     )
                     else -> SearchResults(
                         query = query,
+                        exactPhrase = exactPhrase,
                         results = results,
                         volumes = volumes,
                         onResultSelected = { result ->
@@ -477,6 +478,7 @@ private fun SearchMessage(title: String, body: String) {
 @Composable
 private fun SearchResults(
     query: String,
+    exactPhrase: Boolean,
     results: List<SearchResult>,
     volumes: List<Volume>,
     onResultSelected: (SearchResult) -> Unit,
@@ -503,6 +505,7 @@ private fun SearchResults(
                     result = result,
                     volume = volume,
                     query = query,
+                    exactPhrase = exactPhrase,
                     onClick = { onResultSelected(result) },
                 )
             }
@@ -516,6 +519,7 @@ private fun SearchResultCard(
     result: SearchResult,
     volume: Volume?,
     query: String,
+    exactPhrase: Boolean,
     onClick: () -> Unit,
 ) {
     val progress = volume?.takeIf { it.blockCount > 0 }?.let {
@@ -560,7 +564,7 @@ private fun SearchResultCard(
             }
             Spacer(Modifier.height(9.dp))
             Text(
-                text = highlightedExcerpt(result.passage.text, query),
+                text = highlightedExcerpt(result.passage.text, query, exactPhrase),
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontFamily = LiterataFontFamily,
                     fontSize = 17.sp,
@@ -583,44 +587,58 @@ private fun SearchResultCard(
 fun highlightedExcerpt(
     source: String,
     query: String,
+    exactPhrase: Boolean = false,
     maxLength: Int = 320,
 ): AnnotatedString {
+    val excerpt = searchExcerpt(source, query, exactPhrase, maxLength)
+    return AnnotatedString.Builder(excerpt.text).apply {
+        excerpt.highlights.forEach { range ->
+            addStyle(
+                SpanStyle(
+                    color = MaterialTheme.colorScheme.primary,
+                    background = MaterialTheme.colorScheme.primaryContainer,
+                    fontWeight = FontWeight.SemiBold,
+                ),
+                range.first,
+                range.last + 1,
+            )
+        }
+    }.toAnnotatedString()
+}
+
+/** Extrait d'un résultat et occurrences à y surligner (positions dans [text]). */
+data class SearchExcerpt(val text: String, val highlights: List<IntRange>)
+
+/**
+ * Extrait d'environ [maxLength] caractères autour de la première occurrence. Les occurrences sont
+ * cherchées sans tenir compte des accents ni de la casse (« eglise » trouve « église ») et, en
+ * expression exacte, seule l'expression entière compte : sans cela, l'extrait pouvait ne pas
+ * contenir le mot trouvé, et « je me » surlignait chaque « je » et chaque « me ».
+ */
+fun searchExcerpt(source: String, query: String, exactPhrase: Boolean, maxLength: Int = 320): SearchExcerpt {
     val normalized = source.replace(Regex("\\s+"), " ").trim()
-    val terms = query.trim().split(Regex("\\s+")).filter { it.length >= 2 }
-    val firstMatch = terms.mapNotNull { term ->
-        normalized.indexOf(term, ignoreCase = true).takeIf { it >= 0 }
-    }.minOrNull() ?: 0
+    val all = fr.samp.proustreader.data.SearchQuery.highlightRanges(normalized, query, exactPhrase)
+    val firstMatch = all.firstOrNull()?.first ?: 0
 
     var start = (firstMatch - 90).coerceAtLeast(0)
     if (start > 0) {
-        start = normalized.indexOf(' ', start).takeIf { it >= 0 }?.plus(1) ?: start
+        start = normalized.indexOf(' ', start).takeIf { it in (start + 1)..firstMatch }?.plus(1) ?: start
     }
     var end = (start + maxLength).coerceAtMost(normalized.length)
     if (end < normalized.length) {
         end = normalized.lastIndexOf(' ', end).takeIf { it > start } ?: end
     }
-    val excerpt = buildString {
-        if (start > 0) append("… ")
+    val prefix = if (start > 0) "… " else ""
+    val text = buildString {
+        append(prefix)
         append(normalized.substring(start, end))
         if (end < normalized.length) append(" …")
     }
-    return AnnotatedString.Builder(excerpt).apply {
-        terms.distinctBy { it.lowercase() }.forEach { term ->
-            var match = excerpt.indexOf(term, ignoreCase = true)
-            while (match >= 0) {
-                addStyle(
-                    SpanStyle(
-                        color = MaterialTheme.colorScheme.primary,
-                        background = MaterialTheme.colorScheme.primaryContainer,
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                    match,
-                    match + term.length,
-                )
-                match = excerpt.indexOf(term, startIndex = match + term.length, ignoreCase = true)
-            }
-        }
-    }.toAnnotatedString()
+    val shift = prefix.length - start
+    val highlights = all
+        .filter { it.first >= start && it.last < end }
+        .map { (it.first + shift)..(it.last + shift) }
+    return SearchExcerpt(text, highlights)
 }
 
 private const val MINIMUM_QUERY_LENGTH = 2

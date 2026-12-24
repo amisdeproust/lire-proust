@@ -317,7 +317,7 @@ fun paginateDocument(
     while (offset < text.length) {
         val remaining = text.length - offset
         fun fits(length: Int): Boolean {
-            val candidate = text.subSequence(offset, offset + length)
+            val candidate = pageText(text, offset, offset + length)
             return !textMeasurer.measure(
                 text = candidate,
                 style = style,
@@ -355,7 +355,7 @@ fun paginateDocument(
         val rawEnd = (offset + best).coerceAtMost(text.length)
         var trimmedEnd = rawEnd
         while (trimmedEnd > offset && text[trimmedEnd - 1].isWhitespace()) trimmedEnd--
-        val candidate = text.subSequence(offset, trimmedEnd.coerceAtLeast(offset + 1))
+        val candidate = pageText(text, offset, trimmedEnd.coerceAtLeast(offset + 1))
         val candidateLayout = textMeasurer.measure(
             text = candidate,
             style = style,
@@ -363,7 +363,7 @@ fun paginateDocument(
         )
         val lineCount = candidateLayout.lineCount.coerceAtLeast(1)
         fun measurePage() = textMeasurer.measure(
-            text = text.subSequence(offset, text.length),
+            text = pageText(text, offset, text.length),
             style = style,
             overflow = TextOverflow.Clip,
             maxLines = lineCount,
@@ -403,6 +403,22 @@ fun paginateDocument(
         while (offset < text.length && text[offset].isWhitespace()) offset++
     }
     return PaginatedDocument(text, pages)
+}
+
+/**
+ * Texte d'une page, de [start] à [end]. Une page qui commence au milieu d'un paragraphe n'a pas
+ * de retrait de première ligne : sans cela, chaque page commençait en retrait, comme un nouveau
+ * paragraphe (retour de test du 21/12/2026). La mesure et l'affichage passent tous deux par ici.
+ */
+fun pageText(text: AnnotatedString, start: Int, end: Int): AnnotatedString {
+    val slice = text.subSequence(start, end)
+    val midParagraph = start > 0 && text[start - 1] != '\n'
+    if (!midParagraph || slice.isEmpty()) return slice
+    val firstBreak = slice.text.indexOf('\n').let { if (it < 0) slice.length else it }
+    if (slice.paragraphStyles.any { it.start < firstBreak && it.end > 0 }) return slice
+    return AnnotatedString.Builder(slice).apply {
+        addStyle(ParagraphStyle(textIndent = TextIndent.None), 0, firstBreak)
+    }.toAnnotatedString()
 }
 
 /** Trait d'union dessiné à la place d'un tiret conditionnel en fin de ligne. */
