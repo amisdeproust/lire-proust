@@ -121,6 +121,42 @@ class PageTurnGesturesInstrumentedTest {
         )
     }
 
+    /**
+     * Retour de test du 26/12 : après quelques pages lues depuis le début du volume, le retour
+     * en arrière doit remontrer exactement les mêmes pages, sans page de titre en double (d'abord
+     * sans la dédicace, puis avec).
+     */
+    @Test
+    fun goingBackFromTheVolumeStartShowsTheSamePagesAsGoingForward() {
+        openSwannAt(ordinal = 0)
+        val forward = mutableListOf(normalized(pageText()))
+        repeat(FORWARD_THEN_BACK_PAGES) {
+            val before = pageText()
+            composeRule.onNodeWithTag("page_next").performClick()
+            composeRule.waitUntil(timeoutMillis = 30_000) { pageText().let { it.isNotEmpty() && it != before } }
+            forward += normalized(pageText())
+        }
+        val backward = mutableListOf(forward.last())
+        var turns = 0
+        while (isEnabled("page_previous") && turns < MAX_BACKWARD_TURNS) {
+            val before = pageText()
+            composeRule.onNodeWithTag("page_previous").performClick()
+            composeRule.waitUntil(timeoutMillis = 30_000) { pageText().let { it.isNotEmpty() && it != before } }
+            // La page peut être recalculée juste après l'arrivée d'une nouvelle fenêtre.
+            composeRule.waitForIdle()
+            backward += normalized(pageText())
+            turns++
+        }
+        composeRule.saveCapture("retour-testeur-26-12-debut-du-volume")
+        fun describe(pages: List<String>) = pages.mapIndexed { i, page ->
+            "  ${i + 1}. « ${page.take(50)} … ${page.takeLast(30)} »"
+        }.joinToString("\n")
+        assertTrue(
+            "Pages en avant :\n${describe(forward)}\nPages en arrière :\n${describe(backward)}",
+            backward == forward.reversed(),
+        )
+    }
+
     private fun swannCorpus(): String {
         val repository = CorpusRepository(context)
         return normalized(
@@ -184,6 +220,7 @@ class PageTurnGesturesInstrumentedTest {
     private companion object {
         const val SWIPED_PAGES = 20
         const val MAX_BACKWARD_TURNS = 40
+        const val FORWARD_THEN_BACK_PAGES = 8
         const val PROBE_LENGTH = 30
 
         /** Ponctuation ou lettre seule (hors « a », « à », « y »…) en tête de page, suivie d'un blanc. */
