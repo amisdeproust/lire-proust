@@ -192,6 +192,7 @@ private fun ProustAppContent(
     var selectedVolumeId by remember { mutableStateOf(persisted.volumeId.orEmpty()) }
     var focusOrdinal by remember { mutableStateOf(persisted.ordinal) }
     var focusCharacterOffset by remember { mutableStateOf(persisted.characterOffset) }
+    var pageTrail by remember { mutableStateOf<PageTrail?>(null) }
     var currentAnchor by remember {
         mutableStateOf(
             TextAnchor(
@@ -542,6 +543,7 @@ private fun ProustAppContent(
                     ?: passages.sumOf { it.text.length },
                 volumeBlockCount = selectedVolume?.blockCount ?: passages.size,
                 turnRequest = turnRequest,
+                pageTrail = pageTrail,
                 onToggleChrome = { chromeVisible = !chromeVisible },
                 onPositionChanged = { anchor, endAnchor, progress ->
                     currentAnchor = anchor.copy(volumeId = selectedVolumeId)
@@ -552,7 +554,8 @@ private fun ProustAppContent(
                     canPagePrevious = previous
                     canPageNext = next
                 },
-                onWindowRequested = { ordinal, characterOffset ->
+                onWindowRequested = { ordinal, characterOffset, trail ->
+                    pageTrail = trail
                     focusOrdinal = ordinal
                     focusCharacterOffset = characterOffset
                 },
@@ -781,6 +784,22 @@ private fun ProustAppContent(
 }
 
 private data class PageTurnRequest(val sequence: Int, val direction: Int)
+
+/**
+ * Pages déjà lues avant la fenêtre ouverte à ([ordinal], [characterOffset]), dans l'ordre :
+ * le début de chacune, en passage et caractère. Le retour en arrière rouvre exactement ces
+ * pages, au lieu de les recalculer depuis le début d'un passage, ce qui donnait d'autres
+ * coupures, voire la page de titre deux fois (retour de test du 26/12/2026). Elle ne vaut que
+ * pour cette fenêtre et cette mise en page ([layoutKey]) : tout autre déplacement l'oublie.
+ */
+private data class PageTrail(
+    val ordinal: Int,
+    val characterOffset: Int,
+    val layoutKey: Any,
+    val pageStarts: List<Pair<Int, Int>>,
+)
+
+private const val MAX_PAGE_TRAIL = 1_000
 
 private enum class ReaderIcon {
     Contents,
@@ -1912,10 +1931,11 @@ private fun PaginatedReader(
     volumeCharacterCount: Int,
     volumeBlockCount: Int,
     turnRequest: PageTurnRequest,
+    pageTrail: PageTrail?,
     onToggleChrome: () -> Unit,
     onPositionChanged: (anchor: TextAnchor, endAnchor: TextAnchor, progress: Float) -> Unit,
     onPageAvailabilityChanged: (canGoPrevious: Boolean, canGoNext: Boolean) -> Unit,
-    onWindowRequested: (ordinal: Int, characterOffset: Int) -> Unit,
+    onWindowRequested: (ordinal: Int, characterOffset: Int, trail: PageTrail?) -> Unit,
 ) {
     val highlightColor = searchHighlightColor()
     val visibleHighlight = highlight?.takeIf { mark -> passages.any { it.volumeId == mark.volumeId } }
@@ -1973,11 +1993,24 @@ private fun PaginatedReader(
         // page est pleine : elle n'est pas montrée. La page suivante est calculée dans une
         // nouvelle fenêtre qui commence exactement à son premier caractère, si bien qu'une page
         // est toujours la même pour un même ancrage (reprise, signet, changement de mode).
-        val pages = remember(measuredPages, windowReachesVolumeEnd, document.focusOffset) {
-            truncatedWindowPagesRemoved(measuredPages, windowReachesVolumeEnd, document.focusOffset)
+        val layoutKey = listOf(widthPx, heightPx, style, softHyphenation)
+        val trail = pageTrail?.takeIf {
+            it.ordinal == focusOrdinal && it.characterOffset == focusCharacterOffset && it.layoutKey == layoutKey
+        }
+        val trailStarts = trail?.pageStarts.orEmpty()
+        val pages = remember(measuredPages, windowReachesVolumeEnd, document.focusOffset, document.focusAtPassageEnd, trailStarts.isNotEmpty()) {
+            val kept = truncatedWindowPagesRemoved(measuredPages, windowReachesVolumeEnd, document.focusOffset)
+            // Les pages d'avant l'ancrage sont recalculées depuis le début du passage et ne sont
+            // pas celles qui ont été lues : quand on sait lesquelles l'ont été, on rouvre celles-là.
+            if (trailStarts.isNotEmpty() && !document.focusAtPassageEnd) {
+                kept.dropWhile { it.startOffset < document.focusOffset }.ifEmpty { kept }
+            } else {
+                kept
+            }
         }
         val continuation = remember(measuredPages, pages, document) {
-            measuredPages.getOrNull(pages.size)?.let { hidden ->
+            val lastShown = pages.lastOrNull()?.let { last -> measuredPages.indexOfFirst { it.startOffset == last.startOffset } } ?: -1
+            measuredPages.getOrNull(lastShown + 1)?.let { hidden ->
                 readerPositionForPage(document, hidden, windowCharacterOffset = 0, volumeCharacterCount = 1).anchor
             }
         }
@@ -2001,19 +2034,41 @@ private fun PaginatedReader(
                 val scope = rememberCoroutineScope()
                 val currentPage = pagerState.currentPage.coerceIn(0, pages.lastIndex)
 
+                fun pageStart(page: MeasuredPage): Pair<Int, Int> =
+                    readerPositionForPage(document, page, windowCharacterOffset = 0, volumeCharacterCount = 1)
+                        .anchor.let { it.ordinal to it.characterOffset }
+
+                fun forwardTrail(ordinal: Int, characterOffset: Int) = PageTrail(
+                    ordinal = ordinal,
+                    characterOffset = characterOffset,
+                    layoutKey = layoutKey,
+                    pageStarts = (trailStarts + pages.map(::pageStart)).distinct().takeLast(MAX_PAGE_TRAIL),
+                )
+
                 fun turnPage(direction: Int) {
                     if (direction < 0 && currentPage > 0) {
                         scope.launch { pagerState.animateScrollToPage(currentPage - 1) }
                     } else if (direction > 0 && currentPage < pages.lastIndex) {
                         scope.launch { pagerState.animateScrollToPage(currentPage + 1) }
+                    } else if (direction < 0 && trailStarts.isNotEmpty()) {
+                        val (ordinal, characterOffset) = trailStarts.last()
+                        onWindowRequested(
+                            ordinal,
+                            characterOffset,
+                            PageTrail(ordinal, characterOffset, layoutKey, trailStarts.dropLast(1)),
+                        )
                     } else if (direction < 0) {
                         val previousOrdinal = (passages.firstOrNull()?.ordinal ?: 0) - 1
-                        if (previousOrdinal >= 0) onWindowRequested(previousOrdinal, PASSAGE_END_OFFSET)
+                        if (previousOrdinal >= 0) onWindowRequested(previousOrdinal, PASSAGE_END_OFFSET, null)
                     } else if (continuation != null) {
-                        onWindowRequested(continuation.ordinal, continuation.characterOffset)
+                        onWindowRequested(
+                            continuation.ordinal,
+                            continuation.characterOffset,
+                            forwardTrail(continuation.ordinal, continuation.characterOffset),
+                        )
                     } else {
                         val nextOrdinal = (passages.lastOrNull()?.ordinal ?: -1) + 1
-                        if (nextOrdinal < volumeBlockCount) onWindowRequested(nextOrdinal, 0)
+                        if (nextOrdinal < volumeBlockCount) onWindowRequested(nextOrdinal, 0, forwardTrail(nextOrdinal, 0))
                     }
                 }
 
@@ -2029,7 +2084,7 @@ private fun PaginatedReader(
                             )
                             onPositionChanged(position.anchor, position.endAnchor, position.progress)
                             onPageAvailabilityChanged(
-                                pageIndex > 0 || (passages.firstOrNull()?.ordinal ?: 0) > 0,
+                                pageIndex > 0 || (passages.firstOrNull()?.ordinal ?: 0) > 0 || trailStarts.isNotEmpty(),
                                 pageIndex < pages.lastIndex || continuation != null || !windowReachesVolumeEnd,
                             )
                         }
