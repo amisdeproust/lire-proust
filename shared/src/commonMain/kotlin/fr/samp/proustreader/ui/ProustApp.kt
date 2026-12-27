@@ -263,7 +263,13 @@ private fun ProustAppContent(
         loading = true
         runCatchingUnlessCancelled {
             withContext(Dispatchers.IO) {
-                val loadedPassages = repository.loadWindow(selectedVolumeId, focusOrdinal)
+                val firstWanted = if (focusCharacterOffset == PASSAGE_END_OFFSET) {
+                    val from = (focusOrdinal - TITLE_RUN_LOOKBACK).coerceAtLeast(0)
+                    titleRunStart(repository.loadWindow(selectedVolumeId, from), focusOrdinal)
+                } else {
+                    focusOrdinal
+                }
+                val loadedPassages = repository.loadWindow(selectedVolumeId, firstWanted)
                 val firstOrdinal = loadedPassages.firstOrNull()?.ordinal ?: 0
                 loadedPassages to repository.countCharactersBefore(selectedVolumeId, firstOrdinal)
             }
