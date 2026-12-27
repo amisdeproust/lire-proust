@@ -157,6 +157,40 @@ class PageTurnGesturesInstrumentedTest {
         )
     }
 
+    /**
+     * Suite du retour de test du 26/12 : lecture reprise au milieu du texte (application rouverte,
+     * signet, sommaire), donc sans pages déjà lues à rouvrir. En remontant au début du volume, la
+     * dédicace et les titres forment une seule page, montrée une seule fois.
+     */
+    @Test
+    fun goingBackAfterResumingShowsTheTitlePageOnceAndWhole() {
+        openSwannAt(ordinal = 6)
+        val backward = mutableListOf(normalized(pageText()))
+        while (isEnabled("page_previous") && backward.size <= MAX_BACKWARD_TURNS) {
+            val before = pageText()
+            composeRule.onNodeWithTag("page_previous").performClick()
+            composeRule.waitUntil(timeoutMillis = 30_000) { pageText().let { it.isNotEmpty() && it != before } }
+            composeRule.waitForIdle()
+            backward += normalized(pageText())
+        }
+        composeRule.saveCapture("retour-au-debut-apres-reprise")
+        val description = backward.mapIndexed { i, page ->
+            "  ${i + 1}. « ${page.take(50)} … ${page.takeLast(30)} »"
+        }.joinToString("\n")
+        assertTrue(
+            "La première page n'est pas entière :\n$description",
+            backward.last() == "À Monsieur Gaston Calmette Première partie Combray I",
+        )
+        assertTrue(
+            "Le titre apparaît sur plusieurs pages :\n$description",
+            backward.count { it.contains("Première partie") } == 1,
+        )
+        assertTrue(
+            "La page qui suit le titre ne commence pas le texte :\n$description",
+            backward[backward.lastIndex - 1].startsWith("Longtemps, je me suis couché"),
+        )
+    }
+
     private fun swannCorpus(): String {
         val repository = CorpusRepository(context)
         return normalized(
