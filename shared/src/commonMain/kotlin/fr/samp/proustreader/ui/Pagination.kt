@@ -180,6 +180,20 @@ fun Passage.isDedication(): Boolean {
         normalized.startsWith("A MADAME ")
 }
 
+/**
+ * Premier passage à charger pour montrer la page qui finit avec le passage [focusOrdinal] : si
+ * c'est un titre ou une dédicace, on remonte jusqu'au premier de ceux qui se suivent, pour qu'ils
+ * forment une seule page et non une page chacun. [preceding] : passages qui finissent par lui.
+ */
+fun titleRunStart(preceding: List<Passage>, focusOrdinal: Int): Int =
+    preceding.sortedByDescending { it.ordinal }
+        .dropWhile { it.ordinal > focusOrdinal }
+        .takeWhile { it.isDedication() || it.isDisplayHeading() }
+        .lastOrNull()?.ordinal ?: focusOrdinal
+
+/** Nombre de passages relus avant l'ancrage pour [titleRunStart] ; une fenêtre en contient quatre. */
+const val TITLE_RUN_LOOKBACK: Int = 3
+
 fun formatDedication(text: String): String {
     val dedication = Regex(
         pattern = "^[ÀA]\\s+(MONSIEUR|MADAME)\\s+(.+)$",

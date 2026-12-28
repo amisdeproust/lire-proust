@@ -48,6 +48,22 @@ class PaginationTest {
     }
 
     @Test
+    fun goingBackToATitleLoadsTheWholeTitlePage() {
+        val opening = listOf(
+            passage(0, "À MONSIEUR GASTON CALMETTE"),
+            passage(1, "PREMIÈRE PARTIE — COMBRAY"),
+            passage(2, "I"),
+            passage(3, "Longtemps, je me suis couché de bonne heure."),
+        )
+
+        assertEquals(0, titleRunStart(opening, focusOrdinal = 2))
+        assertEquals(0, titleRunStart(opening, focusOrdinal = 0))
+        // Un paragraphe n'est pas un titre : la fenêtre commence avec lui, comme avant.
+        assertEquals(3, titleRunStart(opening, focusOrdinal = 3))
+        assertEquals(8, titleRunStart(emptyList(), focusOrdinal = 8))
+    }
+
+    @Test
     fun passageEndFocusPointsAfterTheLastCharacterNotOnIt() {
         // Retour à la page précédente depuis la première page d'une fenêtre (A1, A4 du
         // retour de test du 20/12/2026) : la page doit finir avec le passage, point final
