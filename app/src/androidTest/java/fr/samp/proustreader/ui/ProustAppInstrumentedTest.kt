@@ -20,6 +20,7 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.test.platform.app.InstrumentationRegistry
 import android.os.SystemClock
+import fr.samp.proustreader.data.CorpusRepository
 import fr.samp.proustreader.ui.theme.ProustTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -139,9 +140,9 @@ class ProustAppInstrumentedTest {
         composeRule.onNodeWithTag("volume_selector").assertExists()
         composeRule.onNodeWithTag("table_of_contents").assertExists()
         assertTrue(composeRule.onAllNodesWithText("Combray", substring = true).fetchSemanticsNodes().isNotEmpty())
-        scrollTocTo("toc_entry_363_0")
+        scrollTocTo(swannEntryTag("Un amour de Swann"))
         assertTrue(composeRule.onAllNodesWithText("Un amour de Swann", substring = true).fetchSemanticsNodes().isNotEmpty())
-        scrollTocTo("toc_entry_947_0")
+        scrollTocTo(swannEntryTag("Noms de pays"))
         assertTrue(composeRule.onAllNodesWithText("Noms de pays", substring = true).fetchSemanticsNodes().isNotEmpty())
     }
 
@@ -173,8 +174,8 @@ class ProustAppInstrumentedTest {
     @Test
     fun tableOfContentsEntryNavigatesToNamesOfPlaces() {
         composeRule.onNodeWithTag("navigation_open").performClick()
-        scrollTocTo("toc_entry_947_0")
-        composeRule.onNodeWithTag("toc_entry_947_0").performClick()
+        scrollTocTo(swannEntryTag("Noms de pays"))
+        composeRule.onNodeWithTag(swannEntryTag("Noms de pays")).performClick()
         waitForTag("page_text")
 
         composeRule.waitUntil(timeoutMillis = 30_000) {
@@ -249,6 +250,13 @@ class ProustAppInstrumentedTest {
             "The opened page did not contain the occurrence: $visiblePage",
             visiblePage.contains("madeleine", ignoreCase = true),
         )
+    }
+
+    /** Entrée du sommaire de *Swann*, repérée par son titre : son ordinal suit le corpus. */
+    private fun swannEntryTag(title: String): String {
+        val entry = CorpusRepository(InstrumentationRegistry.getInstrumentation().targetContext)
+            .loadTableOfContents("swann").first { title in it.title }
+        return "toc_entry_${entry.ordinal}_${entry.characterOffset}"
     }
 
     private fun waitForTag(tag: String) {

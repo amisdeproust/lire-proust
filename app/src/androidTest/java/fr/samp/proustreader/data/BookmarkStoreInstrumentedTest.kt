@@ -22,7 +22,7 @@ class BookmarkStoreInstrumentedTest {
     @Test
     fun bookmarksArePersistedInReadingOrderAndRemoved() {
         val later = TextAnchor("guermantes", 40, 12)
-        val earlier = TextAnchor("swann", 3, 0)
+        val earlier = TextAnchor("swann", repository.ordinalOfParagraph("swann", "t1-p0002")!!, 0)
         val store = BookmarkStore(context)
         store.add(later, repository.anchorContext(later)!!, heading = null, now = Instant.parse("2026-11-26T08:00:00Z"))
         store.add(earlier, repository.anchorContext(earlier)!!, heading = "Combray", now = Instant.parse("2026-11-26T08:01:00Z"))
