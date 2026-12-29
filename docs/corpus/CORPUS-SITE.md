@@ -18,7 +18,7 @@ python tools/corpus/import_site_corpus.py --site <racine du site>/recette/httpdo
 
 ## Ce qui est repris tel quel
 
-- **Sections et paragraphes** : 541 sections, 4 685 paragraphes, avec les identifiants du site (`t1-s001`, `t1-p0001`), stockés dans `section` et `passage.paragraph_id`.
+- **Sections et paragraphes** : 541 sections, 4 720 paragraphes, avec les identifiants du site (`t1-s001`, `t1-p0001`), stockés dans `section` et `passage.paragraph_id`.
 - **Texte** : `display_text` contient le champ `text` du site, caractère pour caractère. Seule exception : l'espace qui remplace un `<br>` devient `\n`, pour conserver les vers. Les décalages restent donc ceux du site.
 - **Italiques, exposants et petits caractères** : ils sont dans `spans_json`.
 - **Provenance par tome** : révision Wikisource, date, licence déclarée, contributeurs et fac-similés. Elle est stockée dans `volume`, et l'écran « À propos » la lit à partir de la base.
@@ -47,6 +47,15 @@ L'intitulé de section du site reste disponible dans `section.heading`, pour la 
 ## Ajout éditorial
 
 Le paragraphe `t6-p0224` remplace le texte de Wikisource par un passage transcrit du manuscrit. Le site l'affiche entre crochets, avec une note. L'application insère cette note comme bloc distinct (`block_type = 'editorial_note'`), placé juste avant le paragraphe. Le texte du paragraphe n'est pas touché ; la note n'est pas indexée pour la recherche.
+
+## Passages rétablis (décembre 2026)
+
+L'import du site ne lisait que les balises `<p>` de Wikisource : 47 passages placés dans d'autres blocs (vers cités, dédicaces, formules de lettres, suites de phrases, titres du tome 4) manquaient sur le site et dans l'application. Une testeuse l'a signalé le 29/12/2026. Ils sont rétablis à la source, dans le corpus du site.
+
+- **Identifiants** : un paragraphe rétabli est numéroté à la suite du dernier du tome (`t1-p1008`…) et porte `restored`. Les anciens identifiants ne changent pas : **l'ordre du texte est celui des ordinaux, pas celui des numéros de paragraphe.**
+- **Rôles** : `role: "dedication"` donne un bloc `dedication`. Un paragraphe `role: "title"` n'est pas repris, parce que `editorial_structure.json` place déjà le titre au même endroit ; l'import échoue si ce n'est pas le cas.
+- **Position et signets** : ils sont enregistrés par ordinal, et ces ajouts décalent les ordinaux. `passage.added_layout` dit avec quelle composition du corpus un passage est arrivé. Au premier lancement, l'application convertit la position et les signets (`CORPUS_LAYOUT`, `ordinalFromLayout`). **Tout nouvel ajout de passages demande d'augmenter `restored` et les deux constantes `CORPUS_LAYOUT`** (`import_site_corpus.py` et `Stores.kt`).
+- `--annotations-from <ancienne base>` reprend les annotations d'une base existante quand les fiches du site ne sont pas à portée. La base du 29/12/2026 a été construite ainsi ; les fiches n'avaient pas changé.
 
 ## Licence de la transcription
 

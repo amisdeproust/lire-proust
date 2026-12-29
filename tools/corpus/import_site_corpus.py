@@ -405,7 +405,50 @@ def load_annotations(site: Path, work_id: str) -> list[dict]:
     return annotations
 
 
-def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> dict:
+def load_annotations_from_database(path: Path) -> tuple[list[dict], dict[str, str]]:
+    """Annotations d'une base déjà construite, et empreintes des fiches dont elles viennent.
+
+    Sert quand seul le texte change et que les fiches du site ne sont pas à portée.
+    """
+    connection = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        annotations = []
+        rows = connection.execute(
+            "SELECT rowid, id, kind, label, href, wikidata, wikipedia, location, image_json FROM annotation ORDER BY priority"
+        ).fetchall()
+        for rowid, slug, kind, label, href, wikidata, wikipedia, location, image in rows:
+            targets = connection.execute(
+                "SELECT match, paragraphs_json, exclude_json FROM annotation_target WHERE annotation_rowid = ? ORDER BY position",
+                (rowid,),
+            ).fetchall()
+            annotations.append(
+                {
+                    "id": slug,
+                    "kind": kind,
+                    "label": label,
+                    "href": href,
+                    "wikidata": wikidata,
+                    "wikipedia": wikipedia,
+                    "location": location,
+                    "image": json.loads(image) if image else None,
+                    "targets": [
+                        {"match": match, "paragraphs": json.loads(only), "exclude": json.loads(exclude)}
+                        for match, only, exclude in targets
+                    ],
+                }
+            )
+        manifest = json.loads(connection.execute("SELECT value FROM corpus_meta WHERE key = 'input_files'").fetchone()[0])
+    finally:
+        connection.close()
+    return annotations, {name: digest for name, digest in manifest.items() if "/annotations_proust/" in name}
+
+
+def build(
+    site: Path,
+    output: Path,
+    structure_path: Path = STRUCTURE_PATH,
+    annotations_from: Path | None = None,
+) -> dict:
     structure = json.loads(structure_path.read_text(encoding="utf-8"))
     corpus_dir = site / "public/assets/proust/corpus"
     index_path = corpus_dir / "index.json"
@@ -413,6 +456,14 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
     if index.get("schema_version") != 1:
         raise ValueError(f"schema_version inattendu dans index.json : {index.get('schema_version')}")
 
+    if annotations_from:
+        annotations, annotation_hashes = load_annotations_from_database(annotations_from)
+    else:
+        annotations = load_annotations(site, WORK_ID)
+        annotation_hashes = {
+            str(path.relative_to(site)).replace("\\", "/"): sha256_file(path)
+            for path in sorted((site / "content/collections/annotations_proust/default").glob("*.md"))
+        }
     input_files = [index_path, corpus_dir / "NOTICE.txt"]
     structure_hash = sha256_file(structure_path)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -643,7 +694,6 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
             stats["characters"] += character_count
             stats["words"] += tome["word_count"]
 
-        annotations = load_annotations(site, WORK_ID)
         unknown_targets = 0
         for priority, annotation in enumerate(annotations):
             cursor = connection.execute(
@@ -691,12 +741,11 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
         notice = (corpus_dir / "NOTICE.txt").read_text(encoding="utf-8")
         connection.execute("INSERT INTO notice(work_id, text) VALUES (?, ?)", (WORK_ID, notice))
 
-        annotation_files = sorted((site / "content/collections/annotations_proust/default").glob("*.md"))
         digest = hashlib.sha256()
         files_manifest = {}
-        for path in input_files + annotation_files:
-            file_hash = sha256_file(path)
-            files_manifest[str(path.relative_to(site)).replace("\\", "/")] = file_hash
+        file_hashes = {str(path.relative_to(site)).replace("\\", "/"): sha256_file(path) for path in input_files}
+        for name, file_hash in (file_hashes | annotation_hashes).items():
+            files_manifest[name] = file_hash
             digest.update(file_hash.encode("ascii"))
         digest.update(structure_hash.encode("ascii"))
         files_manifest["(application) tools/corpus/editorial_structure.json"] = structure_hash
@@ -771,8 +820,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--site", required=True, type=Path, help="racine du site (recette/httpdocs)")
     parser.add_argument("--out", required=True, type=Path, help="base SQLite à produire")
     parser.add_argument("--report", type=Path, help="rapport JSON facultatif")
+    parser.add_argument(
+        "--annotations-from",
+        type=Path,
+        help="base déjà construite dont reprendre les annotations (à la place des fiches du site)",
+    )
     arguments = parser.parse_args(argv)
-    stats = build(arguments.site, arguments.out)
+    if arguments.annotations_from and arguments.annotations_from.resolve() == arguments.out.resolve():
+        parser.error("--annotations-from doit désigner une autre base que --out")
+    stats = build(arguments.site, arguments.out, annotations_from=arguments.annotations_from)
     report = json.dumps(stats, ensure_ascii=False, indent=2)
     print(report)
     if arguments.report:
