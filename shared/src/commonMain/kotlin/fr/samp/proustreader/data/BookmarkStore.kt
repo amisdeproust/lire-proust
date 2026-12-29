@@ -24,6 +24,25 @@ class KeyValueBookmarkStore(
 
     override fun list(): List<Bookmark> = lock.withLock { readItems().inReadingOrder() }
 
+    override fun needsLayoutMigration(): Boolean = store.getInt(KEY_CORPUS_LAYOUT, 0) < CORPUS_LAYOUT
+
+    /** L'identifiant d'un signet contient son ordinal : il est recalculé avec lui. */
+    override fun migrateLayout(convert: OrdinalConversion) = lock.withLock {
+        val fromLayout = store.getInt(KEY_CORPUS_LAYOUT, 0)
+        if (fromLayout >= CORPUS_LAYOUT) return@withLock
+        val items = readItems()
+        if (items.isNotEmpty()) {
+            val converted = items.map { bookmark ->
+                val ordinal = convert(bookmark.anchor.volumeId, bookmark.anchor.ordinal, fromLayout)
+                    ?: return@map bookmark
+                val anchor = bookmark.anchor.copy(ordinal = ordinal)
+                bookmark.copy(clientId = bookmarkClientId(anchor), anchor = anchor)
+            }
+            write(converted, readDeleted())
+        }
+        store.edit { putInt(KEY_CORPUS_LAYOUT, CORPUS_LAYOUT) }
+    }
+
     override fun add(anchor: TextAnchor, context: AnchorContext, heading: String?): List<Bookmark> =
         add(anchor, context, heading, now())
 
@@ -155,6 +174,7 @@ class KeyValueBookmarkStore(
 
     companion object {
         const val STORE_NAME = "reader_bookmarks"
+        const val KEY_CORPUS_LAYOUT = "corpus_layout"
         private const val KEY_STATE = "state"
         private const val FORMAT_VERSION = 1
         private const val MAX_TOMBSTONES = 1000

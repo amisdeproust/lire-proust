@@ -179,7 +179,8 @@ class PageTurnGesturesInstrumentedTest {
         }.joinToString("\n")
         assertTrue(
             "La première page n'est pas entière :\n$description",
-            backward.last() == "À Monsieur Gaston Calmette Première partie Combray I",
+            backward.last() == "À Monsieur Gaston Calmette Comme un témoignage de profonde et affectueuse reconnaissance. " +
+                "Marcel Proust Première partie Combray I",
         )
         assertTrue(
             "Le titre apparaît sur plusieurs pages :\n$description",
@@ -194,7 +195,7 @@ class PageTurnGesturesInstrumentedTest {
     private fun swannCorpus(): String {
         val repository = CorpusRepository(context)
         return normalized(
-            repository.loadPassages("swann").filter { it.ordinal <= 60 }.joinToString(" ") { passage ->
+            repository.loadPassages("swann").filter { it.ordinal <= 62 }.joinToString(" ") { passage ->
                 if (passage.isDedication()) formatDedication(passage.text)
                 else if (passage.isDisplayHeading()) formatReaderHeading(passage.text)
                 else passage.text
@@ -212,6 +213,10 @@ class PageTurnGesturesInstrumentedTest {
         return found + page.length
     }
 
+    /**
+     * [ordinal] : numéro du passage dans le corpus d'avant les passages rétablis (3 : « Longtemps,
+     * je me suis couché… »). L'application le convertit à l'ouverture, comme après une mise à jour.
+     */
     private fun openSwannAt(ordinal: Int) {
         context.getSharedPreferences("reader_preferences", 0).edit()
             .clear()

@@ -1,10 +1,11 @@
 {
   "volumes": 7,
   "sections": 541,
-  "paragraphs": 4685,
-  "headings": 27,
-  "characters": 7232150,
-  "words": 1205994,
+  "paragraphs": 4714,
+  "headings": 28,
+  "characters": 7234079,
+  "words": 1206472,
+  "titles_covered": 6,
   "editorial_notes": 1,
   "annotations": 968,
   "annotations_with_image": 63,
@@ -19,7 +20,7 @@
     "presse": 15
   },
   "annotation_unknown_paragraph_refs": 0,
-  "corpus_version": "site-2026-08-31-27c5d0f67214",
-  "database_bytes": 16011264,
-  "database_sha256": "fdfd4595d0cf76ae67d0260915760cd63e6671b74bebc664a89a0d320274f91a"
+  "corpus_version": "site-2026-08-31-e316f8666774",
+  "database_bytes": 16039936,
+  "database_sha256": "6558cc5422a4e36b583a735962ac3fb9de6786217ecd4617658168a917a4f9e6"
 }

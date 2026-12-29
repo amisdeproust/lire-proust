@@ -172,6 +172,7 @@ fun Passage.isDisplayHeading(): Boolean {
 }
 
 fun Passage.isDedication(): Boolean {
+    if (blockType == "dedication") return true
     if (ordinal > 5 || text.length > 120) return false
     val normalized = text.trim().uppercase()
     return normalized.startsWith("À MONSIEUR ") ||
@@ -191,8 +192,8 @@ fun titleRunStart(preceding: List<Passage>, focusOrdinal: Int): Int =
         .takeWhile { it.isDedication() || it.isDisplayHeading() }
         .lastOrNull()?.ordinal ?: focusOrdinal
 
-/** Nombre de passages relus avant l'ancrage pour [titleRunStart] ; une fenêtre en contient quatre. */
-const val TITLE_RUN_LOOKBACK: Int = 3
+/** Nombre de passages relus avant l'ancrage pour [titleRunStart] : trois blocs de dédicace et deux titres. */
+const val TITLE_RUN_LOOKBACK: Int = 6
 
 fun formatDedication(text: String): String {
     val dedication = Regex(

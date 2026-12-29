@@ -12,6 +12,10 @@ class BookmarkStore(context: Context) : BookmarkRepository {
 
     override fun list(): List<Bookmark> = store.list()
 
+    override fun needsLayoutMigration(): Boolean = store.needsLayoutMigration()
+
+    override fun migrateLayout(convert: OrdinalConversion) = store.migrateLayout(convert)
+
     override fun add(anchor: TextAnchor, context: AnchorContext, heading: String?): List<Bookmark> =
         store.add(anchor, context, heading)
 

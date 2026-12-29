@@ -69,10 +69,12 @@ open class SqlCorpusRepository(private val database: SqlDatabase) : CorpusAccess
         return CorpusInfo(version = version, notice = notice, sources = sources)
     }
 
-    override fun loadWindow(volumeId: String, centerOrdinal: Int, radius: Int): List<Passage> {
-        val firstOrdinal = centerOrdinal.coerceAtLeast(0)
-        val count = radius * 2
-        return database.query(
+    /**
+     * [minPassages] passages au moins, et assez de texte pour que la première page ne s'arrête pas là où
+     * s'arrête la fenêtre : des vers ou des répliques de quelques mots ne remplissent pas un écran.
+     */
+    override fun loadWindow(volumeId: String, firstOrdinal: Int, minPassages: Int): List<Passage> {
+        val candidates = database.query(
             """
             SELECT rowid, stable_id, volume_id, ordinal, block_type, heading_level, display_text
             FROM passage
@@ -80,10 +82,33 @@ open class SqlCorpusRepository(private val database: SqlDatabase) : CorpusAccess
             ORDER BY ordinal
             LIMIT ?
             """.trimIndent(),
-            listOf(volumeId, firstOrdinal.toString(), count.toString()),
+            listOf(volumeId, firstOrdinal.coerceAtLeast(0).toString(), WINDOW_MAX_PASSAGES.toString()),
             ::readPassages,
         )
+        var characters = 0
+        val count = candidates.indexOfFirst { passage ->
+            characters += passage.text.length
+            characters >= WINDOW_MIN_CHARACTERS
+        }.let { if (it < 0) candidates.size else it + 1 }
+        return candidates.take(count.coerceAtLeast(minPassages))
     }
+
+    override fun ordinalFromLayout(volumeId: String, oldOrdinal: Int, fromLayout: Int): Int? = database.query(
+        """
+        SELECT ordinal
+        FROM passage
+        WHERE volume_id = ? AND added_layout <= CAST(? AS INTEGER)
+        ORDER BY ordinal
+        LIMIT 1 OFFSET ?
+        """.trimIndent(),
+        listOf(volumeId, fromLayout.toString(), oldOrdinal.coerceAtLeast(0).toString()),
+    ) { cursor -> if (cursor.moveToFirst()) cursor.getInt(0) else null }
+
+    /** Composition déclarée par la base, qui doit être [CORPUS_LAYOUT]. */
+    fun corpusLayout(): Int? = database.query(
+        "SELECT value FROM corpus_meta WHERE key = 'corpus_layout'",
+        emptyList(),
+    ) { cursor -> if (cursor.moveToFirst()) cursor.getString(0).toIntOrNull() else null }
 
     override fun loadPassages(volumeId: String): List<Passage> = database.query(
         """
@@ -378,6 +403,8 @@ open class SqlCorpusRepository(private val database: SqlDatabase) : CorpusAccess
 
     private companion object {
         const val SECTION_LEVEL = 3
+        const val WINDOW_MAX_PASSAGES = 60
+        const val WINDOW_MIN_CHARACTERS = 6_000
     }
 }
 
