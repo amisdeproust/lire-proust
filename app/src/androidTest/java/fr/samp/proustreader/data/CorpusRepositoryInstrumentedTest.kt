@@ -27,7 +27,7 @@ class CorpusRepositoryInstrumentedTest {
         val result = results.first()
         val window = repository.loadWindow(result.passage.volumeId, result.passage.ordinal)
         assertTrue(window.any { it.ordinal == result.passage.ordinal })
-        assertTrue("The paginated window must stay bounded", window.size <= 5)
+        assertTrue("The paginated window must stay bounded", window.size <= 60)
         assertTrue(result.matchCharacterOffset >= 0)
         assertTrue(
             result.passage.text.substring(result.matchCharacterOffset)
@@ -85,7 +85,10 @@ class CorpusRepositoryInstrumentedTest {
         )
         assertEquals(321, youngGirls.last().ordinal)
         assertEquals(2, guermantes.count { it.level == 1 })
-        assertEquals(418, guermantes.first { it.title == "Deuxième partie" }.ordinal)
+        assertEquals(
+            repository.ordinalOfParagraph("guermantes", "t3-p0418")!! - 1,
+            guermantes.first { it.title == "Deuxième partie" }.ordinal,
+        )
         assertEquals(
             listOf("Chapitre premier", "Chapitre deuxième"),
             guermantes.filter { it.level == 2 }.map { it.title.substringBefore(" —") },
@@ -99,7 +102,7 @@ class CorpusRepositoryInstrumentedTest {
             "swann" to 5,
             "jeunes-filles" to 2,
             "guermantes" to 4,
-            "sodome-gomorrhe" to 6,
+            "sodome-gomorrhe" to 7,
             "prisonniere" to 3,
             "albertine-disparue" to 4,
             "temps-retrouve" to 3,
@@ -119,6 +122,59 @@ class CorpusRepositoryInstrumentedTest {
         assertTrue(sodome.first().title.contains("Première apparition des hommes-femmes"))
         assertTrue(sodome.any { it.title.contains("Les mystères d’Albertine") })
         assertTrue(sodome.none { it.title.contains("[1]") })
+    }
+
+    /** Vers cités par Proust, perdus à l'import et rétablis (retour de test du 29/12/2026). */
+    @Test
+    fun quotedVersesFollowTheSentenceThatAnnouncesThem() {
+        listOf(
+            Triple("swann", "t1-p0168", "Archers, faites bonne garde"),
+            Triple("swann", "t1-p0169", "De ce timide Israélite"),
+            Triple("swann", "t1-p0170", "Champs paternels, Hébron, douce vallée"),
+            Triple("swann", "t1-p0171", "Oui je suis de la race élue"),
+            Triple("swann", "t1-p0231", "Le bonheur des méchants comme un torrent s’écoule"),
+            Triple("swann", "t1-p0251", "Les bois sont déjà noirs, le ciel est encor bleu"),
+            Triple("swann", "t1-p0257", "Qui du cul d’un chien s’amourose"),
+            Triple("jeunes-filles", "t2-p0740", "Ils sont partis les rois des nefs éperonnées"),
+            Triple("guermantes", "t3-p1175", "Et s’il n’en reste qu’un, je serai celui-là"),
+            Triple("guermantes", "t3-p1176", "Grâce aux dieux mon malheur passe mon espérance"),
+        ).forEach { (volumeId, paragraphId, verse) ->
+            val ordinal = repository.ordinalOfParagraph(volumeId, paragraphId)!!
+            val next = repository.loadWindow(volumeId, ordinal + 1).first()
+            assertTrue("$paragraphId est suivi de « ${next.text.take(60)} »", next.text.contains(verse))
+            assertTrue(
+                "« $verse » est introuvable par la recherche",
+                repository.search(verse, exactPhrase = true).any { it.passage.stableId == next.stableId },
+            )
+        }
+    }
+
+    /** Position et signets d'avant les passages rétablis : l'ancien numéro mène au même texte. */
+    @Test
+    fun ordinalsOfThePreviousCorpusStillLeadToTheSameParagraph() {
+        assertEquals(CORPUS_LAYOUT, repository.corpusLayout())
+        // Ancien corpus : dédicace, deux titres, puis « Longtemps… » ; t1-p1007 fermait le volume.
+        assertEquals(repository.ordinalOfParagraph("swann", "t1-p0001"), repository.ordinalFromLayout("swann", 0, 0))
+        assertEquals(repository.ordinalOfParagraph("swann", "t1-p0002"), repository.ordinalFromLayout("swann", 3, 0))
+        assertEquals(repository.ordinalOfParagraph("swann", "t1-p1007"), repository.ordinalFromLayout("swann", 1011, 0))
+        assertEquals(null, repository.ordinalFromLayout("swann", 1012, 0))
+        // Un corpus déjà à jour n'est pas décalé.
+        assertEquals(200, repository.ordinalFromLayout("swann", 200, CORPUS_LAYOUT))
+    }
+
+    /** Une suite de vers ou de répliques très courtes ne doit pas donner une page à moitié vide. */
+    @Test
+    fun windowsOfShortPassagesStillHoldEnoughTextForAPage() {
+        val volumes = repository.loadVolumes()
+        volumes.forEach { volume ->
+            repository.loadPassages(volume.id).filter { it.text.length < 40 }.forEach { passage ->
+                val window = repository.loadWindow(volume.id, passage.ordinal)
+                assertTrue(
+                    "${passage.stableId} : fenêtre trop courte",
+                    window.sumOf { it.text.length } >= 6_000 || window.last().ordinal == volume.blockCount - 1 || window.size == 60,
+                )
+            }
+        }
     }
 
     @Test

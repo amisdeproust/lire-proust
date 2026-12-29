@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.semantics.getOrNull
 import androidx.test.platform.app.InstrumentationRegistry
+import fr.samp.proustreader.data.CORPUS_LAYOUT
 import fr.samp.proustreader.data.CorpusRepository
 import fr.samp.proustreader.ui.theme.ProustTheme
 import org.junit.Assert.assertFalse
@@ -58,6 +59,7 @@ class ReadingContinuityInstrumentedTest {
             .clear()
             .putString("volume_id", volume.id)
             .putInt("ordinal", last.ordinal)
+            .putInt("corpus_layout", CORPUS_LAYOUT)
             .putInt("character_offset", 0)
             .commit()
         composeRule.setContent { ProustTheme { ProustApp(autoHideChrome = false) } }
@@ -86,13 +88,15 @@ class ReadingContinuityInstrumentedTest {
     @Test
     fun consecutivePagesFollowEachOtherWithoutGapAcrossWindows() {
         val repository = CorpusRepository(context)
+        val start = repository.ordinalOfParagraph("swann", "t1-p0002")!!
         val corpus = normalized(
-            repository.loadPassages("swann").filter { it.ordinal in 3..40 }.joinToString(" ") { it.text },
+            repository.loadPassages("swann").filter { it.ordinal in start..start + 40 }.joinToString(" ") { it.text },
         )
         context.getSharedPreferences("reader_preferences", 0).edit()
             .clear()
             .putString("volume_id", "swann")
-            .putInt("ordinal", 3)
+            .putInt("ordinal", start)
+            .putInt("corpus_layout", CORPUS_LAYOUT)
             .putInt("character_offset", 0)
             .commit()
         composeRule.setContent { ProustTheme { ProustApp(autoHideChrome = false) } }

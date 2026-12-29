@@ -25,6 +25,20 @@ class KeyValueReaderSettings(private val store: KeyValueStore) : ReaderSettingsS
             ?: ReaderAmbiance.Ivory,
     )
 
+    override fun needsLayoutMigration(): Boolean = store.getInt(KEY_CORPUS_LAYOUT, 0) < CORPUS_LAYOUT
+
+    override fun migrateLayout(convert: OrdinalConversion) {
+        val fromLayout = store.getInt(KEY_CORPUS_LAYOUT, 0)
+        if (fromLayout >= CORPUS_LAYOUT) return
+        val ordinal = store.getInt(KEY_ORDINAL, 0).coerceAtLeast(0)
+        // Le tout début d'un volume reste le début, même si une dédicace y a été rétablie.
+        val converted = store.getString(KEY_VOLUME_ID)?.takeIf { ordinal > 0 }?.let { convert(it, ordinal, fromLayout) }
+        store.edit {
+            if (converted != null) putInt(KEY_ORDINAL, converted)
+            putInt(KEY_CORPUS_LAYOUT, CORPUS_LAYOUT)
+        }
+    }
+
     override fun saveAmbiance(ambiance: ReaderAmbiance) {
         store.edit { putString(KEY_AMBIANCE, ambiance.name) }
     }
@@ -52,6 +66,7 @@ class KeyValueReaderSettings(private val store: KeyValueStore) : ReaderSettingsS
 
     companion object {
         const val STORE_NAME = "reader_preferences"
+        const val KEY_CORPUS_LAYOUT = "corpus_layout"
         private const val KEY_VOLUME_ID = "volume_id"
         private const val KEY_ORDINAL = "ordinal"
         private const val KEY_CHARACTER_OFFSET = "character_offset"

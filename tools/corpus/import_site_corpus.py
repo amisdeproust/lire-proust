@@ -52,7 +52,10 @@ from pathlib import Path
 import yaml
 
 WORK_ID = "recherche-du-temps-perdu"
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
+# Composition du corpus : le plus grand « restored » du site. L'application (CORPUS_LAYOUT, dans
+# Stores.kt) s'en sert pour convertir la position et les signets enregistrés avec un corpus antérieur.
+CORPUS_LAYOUT = 1
 SITE_BASE_URL = "https://www.amisdeproust.fr"
 STRUCTURE_PATH = Path(__file__).with_name("editorial_structure.json")
 READER_PATH = "/ressources/oeuvres-de-proust/lire"
@@ -140,6 +143,7 @@ CREATE TABLE passage (
     paragraph_id TEXT,
     source_pages_json TEXT NOT NULL,
     editorial_json TEXT,
+    added_layout INTEGER NOT NULL DEFAULT 0,
     UNIQUE(volume_id, ordinal)
 );
 
@@ -441,6 +445,7 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
             block_count = 0
             character_count = 0
             section_rows = []
+            pending_titles: list[str] = []
             for section in tome["sections"]:
                 first_ordinal = ordinal
                 heading = section["heading"].strip()
@@ -451,6 +456,21 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
                     if paragraph_id in known_paragraphs:
                         raise ValueError(f"identifiant de paragraphe en double : {paragraph_id}")
                     known_paragraphs.add(paragraph_id)
+                    role = paragraph.get("role")
+                    if role not in (None, "dedication", "title"):
+                        raise ValueError(f"{paragraph_id} : rôle inconnu {role}")
+                    added_layout = int(paragraph.get("restored") or 0)
+                    if added_layout > CORPUS_LAYOUT:
+                        raise ValueError(f"{paragraph_id} : composition {added_layout} inconnue de l'application")
+                    if role == "title":
+                        # Titres et sommaires de chapitres : l'application les affiche déjà, au même
+                        # endroit, par ses divisions éditoriales.
+                        pending_titles.append(paragraph_id)
+                        continue
+                    if pending_titles and paragraph_id not in structure_by_paragraph:
+                        raise ValueError(f"titres sans division éditoriale avant {paragraph_id} : {pending_titles}")
+                    stats["titles_covered"] = stats.get("titles_covered", 0) + len(pending_titles)
+                    pending_titles.clear()
                     for division in structure_by_paragraph.pop(paragraph_id, []):
                         title = division["title"]
                         connection.execute(
@@ -458,8 +478,8 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
                             INSERT INTO passage(
                                 rowid, stable_id, volume_id, ordinal, block_type, heading_level, display_text,
                                 spans_json, context_sha256, work_id, section_id, paragraph_id,
-                                source_pages_json, editorial_json
-                            ) VALUES (?, ?, ?, ?, 'heading', ?, ?, '[]', ?, ?, ?, NULL, '[]', NULL)
+                                source_pages_json, editorial_json, added_layout
+                            ) VALUES (?, ?, ?, ?, 'heading', ?, ?, '[]', ?, ?, ?, NULL, '[]', NULL, ?)
                             """,
                             (
                                 next_rowid,
@@ -471,6 +491,7 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
                                 sha256_text(title),
                                 WORK_ID,
                                 section["id"],
+                                int(division.get("added_layout", 0)),
                             ),
                         )
                         connection.execute(
@@ -483,7 +504,7 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
                         character_count += len(title)
                         stats["headings"] += 1
                     display, spans = display_text_from_html(paragraph["html"], paragraph["text"], paragraph_id)
-                    if not incipit:
+                    if not incipit and role != "dedication":
                         incipit = paragraph["text"][:160]
                     editorial = paragraph.get("editorial_addition")
                     if editorial:
@@ -525,14 +546,15 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
                         INSERT INTO passage(
                             rowid, stable_id, volume_id, ordinal, block_type, heading_level, display_text,
                             spans_json, context_sha256, work_id, section_id, paragraph_id,
-                            source_pages_json, editorial_json
-                        ) VALUES (?, ?, ?, ?, 'paragraph', NULL, ?, ?, ?, ?, ?, ?, ?, ?)
+                            source_pages_json, editorial_json, added_layout
+                        ) VALUES (?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         """,
                         (
                             next_rowid,
                             f"{WORK_ID}:{paragraph_id}",
                             volume_id,
                             ordinal,
+                            "dedication" if role == "dedication" else "paragraph",
                             display,
                             json.dumps(spans, ensure_ascii=False, separators=(",", ":")),
                             sha256_text(paragraph["text"]),
@@ -541,6 +563,7 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
                             paragraph_id,
                             json.dumps(paragraph.get("source_pages") or [], ensure_ascii=False, separators=(",", ":")),
                             json.dumps(editorial, ensure_ascii=False, separators=(",", ":")) if editorial else None,
+                            added_layout,
                         ),
                     )
                     connection.execute(
@@ -681,6 +704,7 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
 
         meta = {
             "schema_version": str(SCHEMA_VERSION),
+            "corpus_layout": str(CORPUS_LAYOUT),
             "corpus_id": f"samp-{WORK_ID}",
             "corpus_version": corpus_version,
             "work_id": WORK_ID,
@@ -729,7 +753,7 @@ def build(site: Path, output: Path, structure_path: Path = STRUCTURE_PATH) -> di
     finally:
         connection.close()
 
-    if stats["sections"] != index["total_sections"] or stats["paragraphs"] != index["total_paragraphs"]:
+    if stats["sections"] != index["total_sections"] or stats["paragraphs"] + stats.get("titles_covered", 0) != index["total_paragraphs"]:
         raise ValueError(
             f"comptes incohérents : {stats['sections']} sections / {stats['paragraphs']} paragraphes, "
             f"attendu {index['total_sections']} / {index['total_paragraphs']}"

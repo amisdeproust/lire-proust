@@ -56,6 +56,43 @@ class CommonStoresTest {
     }
 
     @Test
+    fun positionAndBookmarksFollowTheirTextWhenPassagesAreAdded() {
+        // Deux passages ajoutés avant l'ancien ordinal 7 ; le passage 900 n'existait pas.
+        val convert: OrdinalConversion = { _, ordinal, _ -> if (ordinal == 900) null else ordinal + 2 }
+        val settingsMemory = MemoryKeyValueStore()
+        val settings = KeyValueReaderSettings(settingsMemory)
+        settings.savePosition("swann", 7, 120, ReadingMode.Paginated)
+        assertTrue(settings.needsLayoutMigration())
+        settings.migrateLayout(convert)
+        assertEquals(9, settings.read().ordinal)
+        assertEquals(120, settings.read().characterOffset)
+        assertTrue(!settings.needsLayoutMigration())
+        settings.migrateLayout(convert)
+        assertEquals(9, settings.read().ordinal)
+
+        val memory = MemoryKeyValueStore()
+        val bookmarks = KeyValueBookmarkStore(memory) { "2026-12-16T08:00:00Z" }
+        bookmarks.add(TextAnchor("swann", 7, 40), context, "Combray")
+        bookmarks.add(TextAnchor("swann", 9, 40), context, null)
+        bookmarks.add(TextAnchor("swann", 900, 0), context, null)
+        bookmarks.migrateLayout(convert)
+        val moved = bookmarks.list()
+        assertEquals(listOf(9, 11, 900), moved.map { it.anchor.ordinal })
+        assertEquals(moved.map { bookmarkClientId(it.anchor) }, moved.map { it.clientId })
+        assertTrue(!bookmarks.needsLayoutMigration())
+        // Marquer de nouveau une page déjà marquée ne crée pas de double.
+        assertEquals(3, bookmarks.add(TextAnchor("swann", 9, 40), context, null).size)
+    }
+
+    @Test
+    fun aPositionAtTheVeryBeginningStaysAtTheBeginning() {
+        val settings = KeyValueReaderSettings(MemoryKeyValueStore())
+        settings.savePosition("guermantes", 0, 0, ReadingMode.Paginated)
+        settings.migrateLayout { _, ordinal, _ -> ordinal + 1 }
+        assertEquals(0, settings.read().ordinal)
+    }
+
+    @Test
     fun newsStateKeepsSeenIdsAsAJsonArray() {
         val memory = MemoryKeyValueStore()
         val store = KeyValueNewsStateStore(memory)

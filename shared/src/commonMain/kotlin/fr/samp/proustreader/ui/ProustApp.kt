@@ -160,6 +160,18 @@ fun ProustReaderApp(
         // Identifiants de test exposés à tous les écrans (lecture, recherche, signets, crédits) :
         // l'essai de la version publiée les retrouve avec uiautomator.
         Box(Modifier.fillMaxSize().exposeTestTagsToSystem()) {
+            // Position et signets enregistrés avec un corpus plus ancien : convertis avant l'ouverture.
+            var positionsReady by remember {
+                mutableStateOf(!platform.settings.needsLayoutMigration() && !platform.bookmarks.needsLayoutMigration())
+            }
+            if (!positionsReady) {
+                LaunchedEffect(Unit) {
+                    withContext(Dispatchers.IO) { migratePositions(platform) }
+                    positionsReady = true
+                }
+                CircularProgressIndicator(Modifier.align(Alignment.Center))
+                return@Box
+            }
             ProustAppContent(
                 autoHideChrome = autoHideChrome,
                 onChromeVisibilityChanged = onChromeVisibilityChanged,
@@ -170,6 +182,16 @@ fun ProustReaderApp(
                 },
             )
         }
+    }
+}
+
+/** Si le corpus ne s'ouvre pas, rien n'est converti : le lecteur affichera l'erreur et l'on réessaiera. */
+private fun migratePositions(platform: LireProustPlatform) {
+    try {
+        platform.settings.migrateLayout(platform.corpus::ordinalFromLayout)
+        platform.bookmarks.migrateLayout(platform.corpus::ordinalFromLayout)
+    } catch (error: Exception) {
+        platform.error("ProustReader", "Position et signets non convertis.", error)
     }
 }
 
@@ -265,7 +287,7 @@ private fun ProustAppContent(
             withContext(Dispatchers.IO) {
                 val firstWanted = if (focusCharacterOffset == PASSAGE_END_OFFSET) {
                     val from = (focusOrdinal - TITLE_RUN_LOOKBACK).coerceAtLeast(0)
-                    titleRunStart(repository.loadWindow(selectedVolumeId, from), focusOrdinal)
+                    titleRunStart(repository.loadWindow(selectedVolumeId, from, minPassages = TITLE_RUN_LOOKBACK + 1), focusOrdinal)
                 } else {
                     focusOrdinal
                 }
@@ -2434,17 +2456,19 @@ private fun ToggleSetting(
     }
 }
 
+/** Réglage à curseur. Le libellé passe à la ligne en très grands caractères ; la valeur reste entière. */
 @Composable
-private fun SettingSlider(
+fun SettingSlider(
     label: String,
     value: Float,
     range: ClosedFloatingPointRange<Float>,
     valueLabel: String,
     onValueChange: (Float) -> Unit,
 ) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, fontWeight = FontWeight.Medium)
-        Text(valueLabel, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Row(Modifier.fillMaxWidth()) {
+        Text(label, modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
+        Spacer(Modifier.width(12.dp))
+        Text(valueLabel, color = MaterialTheme.colorScheme.onSurfaceVariant, softWrap = false, maxLines = 1)
     }
     Slider(value = value, onValueChange = onValueChange, valueRange = range)
     Spacer(Modifier.height(10.dp))

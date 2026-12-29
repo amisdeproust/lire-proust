@@ -61,6 +61,16 @@ class PaginationTest {
         // Un paragraphe n'est pas un titre : la fenêtre commence avec lui, comme avant.
         assertEquals(3, titleRunStart(opening, focusOrdinal = 3))
         assertEquals(8, titleRunStart(emptyList(), focusOrdinal = 8))
+        // La suite de la dédicace, rétablie, fait partie de la même page.
+        val whole = listOf(
+            passage(0, "À MONSIEUR GASTON CALMETTE"),
+            passage(1, "Comme un témoignage de profonde\net affectueuse reconnaissance.", blockType = "dedication"),
+            passage(2, "Marcel Proust", blockType = "dedication"),
+            passage(3, "Première partie — Combray", blockType = "heading"),
+            passage(4, "I", blockType = "heading"),
+            passage(5, "Longtemps, je me suis couché de bonne heure."),
+        )
+        assertEquals(0, titleRunStart(whole, focusOrdinal = 4))
     }
 
     @Test
