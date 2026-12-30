@@ -2218,6 +2218,26 @@ private fun PaginatedReader(
     }
 }
 
+/** Phrase d'exemple des réglages : elle suit aussi les marges, comme la page (retour du 30/12/2026). */
+@Composable
+fun TypographyPreview(settings: TypographySettings) {
+    Surface(
+        modifier = Modifier.fillMaxWidth().testTag("typography_preview"),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.background,
+    ) {
+        Text(
+            text = "Longtemps, je me suis couché de bonne heure.",
+            style = readerTextStyle(settings).copy(
+                fontSize = settings.fontSizeSp.coerceAtMost(24f).sp,
+            ),
+            modifier = Modifier
+                .padding(horizontal = settings.horizontalMarginDp.dp, vertical = 18.dp)
+                .testTag("typography_preview_text"),
+        )
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TypographySheet(
@@ -2241,19 +2261,7 @@ private fun TypographySheet(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(16.dp))
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.large,
-                    color = MaterialTheme.colorScheme.background,
-                ) {
-                    Text(
-                        text = "Longtemps, je me suis couché de bonne heure.",
-                        style = readerTextStyle(settings).copy(
-                            fontSize = settings.fontSizeSp.coerceAtMost(24f).sp,
-                        ),
-                        modifier = Modifier.padding(18.dp),
-                    )
-                }
+                TypographyPreview(settings)
                 Spacer(Modifier.height(16.dp))
                 Text(
                     "AMBIANCE",
