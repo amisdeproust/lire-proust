@@ -323,6 +323,7 @@ fun paginateDocument(
 ): PaginatedDocument {
     if (text.isBlank() || maxWidthPx <= 0 || maxHeightPx <= 0) return PaginatedDocument(text, emptyList())
     val original = text
+    val indented = style.hasFirstLineIndent()
     @Suppress("NAME_SHADOWING")
     var text = text
     val pages = mutableListOf<MeasuredPage>()
@@ -332,7 +333,7 @@ fun paginateDocument(
     while (offset < text.length) {
         val remaining = text.length - offset
         fun fits(length: Int): Boolean {
-            val candidate = pageText(text, offset, offset + length)
+            val candidate = pageText(text, offset, offset + length, indented)
             return !textMeasurer.measure(
                 text = candidate,
                 style = style,
@@ -370,7 +371,7 @@ fun paginateDocument(
         val rawEnd = (offset + best).coerceAtMost(text.length)
         var trimmedEnd = rawEnd
         while (trimmedEnd > offset && text[trimmedEnd - 1].isWhitespace()) trimmedEnd--
-        val candidate = pageText(text, offset, trimmedEnd.coerceAtLeast(offset + 1))
+        val candidate = pageText(text, offset, trimmedEnd.coerceAtLeast(offset + 1), indented)
         val candidateLayout = textMeasurer.measure(
             text = candidate,
             style = style,
@@ -378,7 +379,7 @@ fun paginateDocument(
         )
         val lineCount = candidateLayout.lineCount.coerceAtLeast(1)
         fun measurePage() = textMeasurer.measure(
-            text = pageText(text, offset, text.length),
+            text = pageText(text, offset, text.length, indented),
             style = style,
             overflow = TextOverflow.Clip,
             maxLines = lineCount,
@@ -424,17 +425,24 @@ fun paginateDocument(
  * Texte d'une page, de [start] à [end]. Une page qui commence au milieu d'un paragraphe n'a pas
  * de retrait de première ligne : sans cela, chaque page commençait en retrait, comme un nouveau
  * paragraphe (retour de test du 21/12/2026). La mesure et l'affichage passent tous deux par ici.
+ *
+ * La fin d'un style de paragraphe vaut un passage à la ligne : posée devant un « \n », elle ajoute
+ * une ligne vide. Le style n'est donc posé que si le texte a un retrait ([indented]), et il couvre
+ * tout le passage, vers compris, au lieu de s'arrêter au premier vers.
  */
-fun pageText(text: AnnotatedString, start: Int, end: Int): AnnotatedString {
+fun pageText(text: AnnotatedString, start: Int, end: Int, indented: Boolean): AnnotatedString {
     val slice = text.subSequence(start, end)
     val midParagraph = start > 0 && text[start - 1] != '\n'
-    if (!midParagraph || slice.isEmpty()) return slice
-    val firstBreak = slice.text.indexOf('\n').let { if (it < 0) slice.length else it }
+    if (!indented || !midParagraph || slice.isEmpty()) return slice
+    val firstBreak = slice.text.indexOf("\n\n").let { if (it < 0) slice.length else it }
     if (slice.paragraphStyles.any { it.start < firstBreak && it.end > 0 }) return slice
     return AnnotatedString.Builder(slice).apply {
         addStyle(ParagraphStyle(textIndent = TextIndent.None), 0, firstBreak)
     }.toAnnotatedString()
 }
+
+/** Vrai si le style met les premières lignes en retrait. */
+fun TextStyle.hasFirstLineIndent(): Boolean = (textIndent?.firstLine?.value ?: 0f) != 0f
 
 /** Trait d'union dessiné à la place d'un tiret conditionnel en fin de ligne. */
 const val VISIBLE_HYPHEN: Char = '-'

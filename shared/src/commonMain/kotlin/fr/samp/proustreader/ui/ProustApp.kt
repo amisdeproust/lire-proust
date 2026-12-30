@@ -2195,6 +2195,7 @@ private fun PaginatedReader(
                                     paginated.text,
                                     pageData.startOffset,
                                     paginated.text.length,
+                                    style.hasFirstLineIndent(),
                                 ),
                                 style = style,
                                 maxLines = pageData.lineCount,

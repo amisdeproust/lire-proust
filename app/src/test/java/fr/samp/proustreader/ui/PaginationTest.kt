@@ -98,7 +98,7 @@ class PaginationTest {
     @Test
     fun aPageStartingInsideAParagraphHasNoFirstLineIndent() {
         val text = AnnotatedString("Longtemps, je me suis couché de bonne heure.\n\nParfois, à peine ma bougie éteinte.")
-        val inside = pageText(text, text.text.indexOf("je me"), text.length)
+        val inside = pageText(text, text.text.indexOf("je me"), text.length, indented = true)
         assertEquals(
             androidx.compose.ui.text.style.TextIndent.None,
             inside.paragraphStyles.single().item.textIndent,
@@ -106,8 +106,10 @@ class PaginationTest {
         assertEquals(0, inside.paragraphStyles.single().start)
         assertEquals(inside.text.indexOf('\n'), inside.paragraphStyles.single().end)
         // Au début d'un paragraphe, le retrait du style de lecture s'applique normalement.
-        assertTrue(pageText(text, 0, text.length).paragraphStyles.isEmpty())
-        assertTrue(pageText(text, text.text.indexOf("Parfois"), text.length).paragraphStyles.isEmpty())
+        assertTrue(pageText(text, 0, text.length, indented = true).paragraphStyles.isEmpty())
+        assertTrue(pageText(text, text.text.indexOf("Parfois"), text.length, indented = true).paragraphStyles.isEmpty())
+        // Sans retrait réglé, rien à retirer : aucun style, donc aucune ligne vide ajoutée.
+        assertTrue(pageText(text, text.text.indexOf("je me"), text.length, indented = false).paragraphStyles.isEmpty())
     }
 
     @Test
