@@ -65,23 +65,34 @@ PY
   adb shell input tap $center
 }
 
+# Ouvre un écran par un bouton de la barre du lecteur. La barre se masque seule après quelques
+# secondes : sur un émulateur lent, elle peut disparaître entre la lecture de l'écran et le toucher,
+# qui tombe alors sur la page. On recommence donc jusqu'à ce que l'écran voulu soit ouvert.
+open_from_bar() {
+  local button=$1 target=$2
+  for _ in $(seq 8); do
+    dump
+    if has_id "$target"; then return 0; fi
+    if has_id "$button"; then
+      tap "$button"
+      if wait_for "$target" 4 2>/dev/null; then return 0; fi
+    elif has_id page_text; then
+      tap page_text
+    fi
+    sleep 1
+  done
+  wait_for "$target" 5
+}
+
 adb shell am start -W -n "$PACKAGE/$ACTIVITY"
 wait_for page_text
 adb exec-out screencap -p > "$OUT/01-lecture.png"
 
-# La barre peut être masquée : un toucher au centre de la page l'affiche.
-if ! has_id navigation_open; then tap page_text; sleep 1; dump; fi
-wait_for navigation_open 10
-tap navigation_open
-wait_for table_of_contents
+open_from_bar navigation_open table_of_contents
 adb exec-out screencap -p > "$OUT/02-sommaire.png"
 adb shell input keyevent KEYCODE_BACK
 sleep 1
-dump
-if ! has_id search_open; then tap page_text; sleep 1; dump; fi
-wait_for search_open 10
-tap search_open
-wait_for search_field
+open_from_bar search_open search_field
 tap search_field
 adb shell input text madeleine
 wait_for search_result 30
