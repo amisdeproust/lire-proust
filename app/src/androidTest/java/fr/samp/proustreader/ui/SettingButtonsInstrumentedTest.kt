@@ -19,6 +19,7 @@ import fr.samp.proustreader.data.ReaderAmbiance
 import fr.samp.proustreader.ui.theme.ProustTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -48,7 +49,14 @@ class SettingButtonsInstrumentedTest {
             listOf("Ivoire", "Sépia", "Nuit", "Système", "Littéraire", "Accessible", "Compact").forEach { label ->
                 val layout = textLayout(label)
                 assertEquals("« $label » est coupé à $fontScale.", 1, layout.lineCount)
-                assertFalse("« $label » déborde à $fontScale.", layout.hasVisualOverflow)
+                assertFalse("« $label » est tronqué en hauteur à $fontScale.", layout.didOverflowHeight)
+                // hasVisualOverflow compare la largeur affichée à celle dont disposait le paragraphe, plus grande
+                // que le libellé : c'est la largeur du texte lui-même qu'il faut comparer.
+                val textWidth = layout.multiParagraph.intrinsics.maxIntrinsicWidth
+                assertTrue(
+                    "« $label » déborde à $fontScale : $textWidth px pour ${layout.size.width}.",
+                    textWidth <= layout.size.width + 1f,
+                )
             }
             if (fontScale == 1f) {
                 assertEquals("Les ambiances restent sur une rangée.", top("Ivoire"), top("Système"), 1f)
