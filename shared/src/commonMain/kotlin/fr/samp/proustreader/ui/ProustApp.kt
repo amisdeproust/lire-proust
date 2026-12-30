@@ -2270,25 +2270,7 @@ private fun TypographySheet(
                     letterSpacing = 1.sp,
                 )
                 Spacer(Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    listOf(
-                        ReaderAmbiance.Ivory to "Ivoire",
-                        ReaderAmbiance.Sepia to "Sépia",
-                        ReaderAmbiance.Night to "Nuit",
-                        ReaderAmbiance.System to "Système",
-                    ).forEach { (option, label) ->
-                        AmbianceButton(
-                            label = label,
-                            selected = option == ambiance,
-                            testTag = "ambiance_${option.name.lowercase()}",
-                            modifier = Modifier.weight(1f).fillMaxHeight(),
-                            onClick = { onAmbianceChanged(option) },
-                        )
-                    }
-                }
+                AmbianceButtons(ambiance, onAmbianceChanged)
                 Spacer(Modifier.height(16.dp))
                 Text(
                     "PROFILS",
@@ -2297,59 +2279,7 @@ private fun TypographySheet(
                     letterSpacing = 1.sp,
                 )
                 Spacer(Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    TypographyProfileButton(
-                        label = "Littéraire",
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        onSettingsChanged(
-                            TypographySettings(
-                                fontSizeSp = 20f,
-                                lineHeightMultiplier = 1.52f,
-                                horizontalMarginDp = 24f,
-                                paragraphSpacingDp = 16f,
-                                firstLineIndentEm = 0f,
-                                justified = true,
-                                hyphenation = true,
-                            ),
-                        )
-                    }
-                    TypographyProfileButton(
-                        label = "Accessible",
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        onSettingsChanged(
-                            TypographySettings(
-                                fontSizeSp = 22f,
-                                lineHeightMultiplier = 1.65f,
-                                horizontalMarginDp = 24f,
-                                paragraphSpacingDp = 20f,
-                                firstLineIndentEm = 0f,
-                                justified = false,
-                                hyphenation = false,
-                            ),
-                        )
-                    }
-                    TypographyProfileButton(
-                        label = "Compact",
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        onSettingsChanged(
-                            TypographySettings(
-                                fontSizeSp = 18f,
-                                lineHeightMultiplier = 1.42f,
-                                horizontalMarginDp = 20f,
-                                paragraphSpacingDp = 10f,
-                                firstLineIndentEm = 1.15f,
-                                justified = true,
-                                hyphenation = true,
-                            ),
-                        )
-                    }
-                }
+                TypographyProfileButtons(onSettingsChanged)
                 Spacer(Modifier.height(22.dp))
             }
             item {
@@ -2395,6 +2325,102 @@ private fun TypographySheet(
     }
 }
 
+private val AMBIANCE_CHOICES = listOf(
+    ReaderAmbiance.Ivory to "Ivoire",
+    ReaderAmbiance.Sepia to "Sépia",
+    ReaderAmbiance.Night to "Nuit",
+    ReaderAmbiance.System to "Système",
+)
+
+private val TYPOGRAPHY_PROFILES = listOf(
+    "Littéraire" to TypographySettings(
+        fontSizeSp = 20f,
+        lineHeightMultiplier = 1.52f,
+        horizontalMarginDp = 24f,
+        paragraphSpacingDp = 16f,
+        firstLineIndentEm = 0f,
+        justified = true,
+        hyphenation = true,
+    ),
+    "Accessible" to TypographySettings(
+        fontSizeSp = 22f,
+        lineHeightMultiplier = 1.65f,
+        horizontalMarginDp = 24f,
+        paragraphSpacingDp = 20f,
+        firstLineIndentEm = 0f,
+        justified = false,
+        hyphenation = false,
+    ),
+    "Compact" to TypographySettings(
+        fontSizeSp = 18f,
+        lineHeightMultiplier = 1.42f,
+        horizontalMarginDp = 20f,
+        paragraphSpacingDp = 10f,
+        firstLineIndentEm = 1.15f,
+        justified = true,
+        hyphenation = true,
+    ),
+)
+
+@Composable
+fun AmbianceButtons(ambiance: ReaderAmbiance, onAmbianceChanged: (ReaderAmbiance) -> Unit) {
+    SettingButtonGrid(AMBIANCE_CHOICES.map { it.second }, columnChoices = listOf(4, 2, 1)) { index, modifier ->
+        val (option, label) = AMBIANCE_CHOICES[index]
+        AmbianceButton(
+            label = label,
+            selected = option == ambiance,
+            testTag = "ambiance_${option.name.lowercase()}",
+            modifier = modifier,
+            onClick = { onAmbianceChanged(option) },
+        )
+    }
+}
+
+@Composable
+fun TypographyProfileButtons(onSettingsChanged: (TypographySettings) -> Unit) {
+    SettingButtonGrid(TYPOGRAPHY_PROFILES.map { it.first }, columnChoices = listOf(3, 1)) { index, modifier ->
+        val (label, profile) = TYPOGRAPHY_PROFILES[index]
+        TypographyProfileButton(label = label, modifier = modifier) { onSettingsChanged(profile) }
+    }
+}
+
+/**
+ * Boutons côte à côte tant que chaque libellé tient sur une ligne, sinon répartis sur plusieurs rangées :
+ * en très grands caractères, « Accessible » et « Système » étaient coupés (30/12/2026).
+ */
+@Composable
+private fun SettingButtonGrid(
+    labels: List<String>,
+    columnChoices: List<Int>,
+    button: @Composable (Int, Modifier) -> Unit,
+) {
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelMedium
+    val density = LocalDensity.current
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val widestLabel = with(density) {
+            labels.maxOf { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width }.toDp()
+        }
+        val needed = widestLabel + SETTING_BUTTON_PADDING * 2 + 1.dp
+        val columns = columnChoices.firstOrNull { count ->
+            (maxWidth - SETTING_BUTTON_GAP * (count - 1)) / count >= needed
+        } ?: columnChoices.last()
+        Column(verticalArrangement = Arrangement.spacedBy(SETTING_BUTTON_GAP)) {
+            labels.indices.chunked(columns).forEach { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(SETTING_BUTTON_GAP),
+                ) {
+                    row.forEach { index -> button(index, Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
+private val SETTING_BUTTON_GAP = 8.dp
+private val SETTING_BUTTON_PADDING = 4.dp
+
 @Composable
 private fun AmbianceButton(
     label: String,
@@ -2413,7 +2439,7 @@ private fun AmbianceButton(
         color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer,
         contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer,
     ) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 4.dp)) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = SETTING_BUTTON_PADDING)) {
             Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 2)
         }
     }
@@ -2432,8 +2458,8 @@ private fun TypographyProfileButton(
         color = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
     ) {
-        Box(contentAlignment = Alignment.Center) {
-            Text(label, style = MaterialTheme.typography.labelMedium)
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = SETTING_BUTTON_PADDING)) {
+            Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
         }
     }
 }
